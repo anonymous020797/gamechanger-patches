@@ -1,3 +1,9 @@
+## [1.0.10](https://github.com/james-anon/gamechanger-patches/compare/v1.0.9...v1.0.10) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* force access-wall entitlement checks and disable per-feature wall decisions ([90eb1c6](https://github.com/james-anon/gamechanger-patches/commit/90eb1c69728cb5d21e8915075e71f0a489bab18e))
+
 ## [1.0.9](https://github.com/james-anon/gamechanger-patches/compare/v1.0.8...v1.0.9) (2026-12-26)
 
 ### 🐛 Bug Fixes
