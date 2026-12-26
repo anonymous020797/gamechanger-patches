@@ -1,3 +1,9 @@
+## [1.2.2](https://github.com/anonymous020797/morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* drop app enumeration from source descriptions ([d5ad62e](https://github.com/anonymous020797/morphe-patches/commit/d5ad62e353ab9a6af94b49b3bf3ed81412f4f93a))
+
 ## [1.2.1](https://github.com/anonymous020797/morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-26)
 
 ### 🐛 Bug Fixes
