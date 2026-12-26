@@ -170,5 +170,29 @@ val unlockPremiumPatch = patch(
         TeamAssociationIsStaffFingerprint.method.returnEarly(true)
         TeamAssociationIsFanFingerprint.method.returnEarly(false)
         CoregistryUserGetHasStaffAccessFingerprint.method.returnEarly(true)
+
+        // --- Group-based staff role + video tab staff flags ---
+        // TeamMemberKt.isStaff is `groups.contains(TeamGroup$Managers)` and feeds
+        // TeamMember.isStaff(); the two video tabs also expose their own delegated staff
+        // flag. Force all three true so staff-only UI renders everywhere.
+        TeamMemberKtIsStaffFingerprint.method.returnEarly(true)
+        EventVideoTabIsStaffFingerprint.method.returnEarly(true)
+        TeamVideoTabIsStaffFingerprint.method.returnEarly(true)
+
+        // --- Player game reel effective access ---
+        // getAccess() is `rawAccessState ?: UNLOCKED`; a locked raw state passes through.
+        // Swap the field load for UNLOCKED so both the null-guard branch and the fallthrough
+        // yield UNLOCKED (iget-object and sget-object share the 21c width).
+        PlayerGameReelGetAccessFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/AccessState;->UNLOCKED:" +
+                "Lcom/gc/androdyssey/models/AccessState;",
+        )
+
+        // --- Family-access flags on network DTOs (read directly by mappers) ---
+        GameInsightsRequiresFamilyAccessFingerprint.method.returnEarly(false)
+        GameRecapRequiresFamilyAccessFingerprint.method.returnEarly(false)
+        GameStatsRequiresFamilyAccessFingerprint.method.returnEarly(false)
+        SeasonSummaryRequiresFamilyAccessFingerprint.method.returnEarly(false)
     }
 }

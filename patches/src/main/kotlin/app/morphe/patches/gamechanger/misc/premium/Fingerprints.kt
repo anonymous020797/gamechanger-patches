@@ -453,3 +453,86 @@ internal object CoregistryUserGetHasStaffAccessFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
 )
+
+// --- Group-based staff role, reel access, family-access DTO flags (v1.0.9) ---
+
+/**
+ * Group-based staff check: body is `groups.contains(TeamGroup$Managers.INSTANCE)`.
+ * TeamMember.isStaff() delegates here and the video tabs derive their staff state
+ * from it. Force true so every member counts as staff. `public static final`.
+ */
+internal object TeamMemberKtIsStaffFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/TeamMemberKt;",
+    name = "isStaff",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("Ljava/util/Collection;"),
+)
+
+/** Event video tab's own staff flag (delegated Boolean property). `private final`. */
+internal object EventVideoTabIsStaffFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/ui/video/eventVideoTab/EventVideoTabComposeFragment;",
+    name = "isStaff",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Team video tab's own staff flag (delegated Boolean property). `private final`. */
+internal object TeamVideoTabIsStaffFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/ui/video/teamVideoTab/TeamVideoTabComposeFragment;",
+    name = "isStaff",
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/**
+ * Player game reel's effective access. Body is `rawAccessState ?: UNLOCKED` — a locked
+ * raw state passes straight through, and the game story screen plus the reel mapper read
+ * this getter directly. Swapping the field load for UNLOCKED makes both the null-guard
+ * branch and the fallthrough yield UNLOCKED (same 21c instruction width). `public final`.
+ */
+internal object PlayerGameReelGetAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/PlayerGameReel;",
+    name = "getAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/AccessState;",
+    parameters = emptyList(),
+)
+
+/** Family-access flag on the insights DTO; read directly by mappers. `public final`. */
+internal object GameInsightsRequiresFamilyAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameInsights;",
+    name = "getRequiresFamilyAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Family-access flag on the game recap DTO. `public final`. */
+internal object GameRecapRequiresFamilyAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameRecap;",
+    name = "getRequiresFamilyAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Family-access flag on the game stats DTO. `public final`. */
+internal object GameStatsRequiresFamilyAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameStats;",
+    name = "getRequiresFamilyAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Family-access flag on the season summary DTO; LMl/A reads it directly. `public final`. */
+internal object SeasonSummaryRequiresFamilyAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerSeasonSummary;",
+    name = "getRequiresFamilyAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
