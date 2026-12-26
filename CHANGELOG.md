@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/anonymous020797/morphe-patches/compare/v1.3.0...v1.3.1) (2026-12-26)
+
+### 🔧 Improvements
+
+* **gamechanger:** use semantic fingerprints for future upgrades ([841b3f1](https://github.com/anonymous020797/morphe-patches/commit/841b3f1f5e79ad5a97550cbeefdf11f7239a77e5))
+
 ## [1.3.0](https://github.com/anonymous020797/morphe-patches/compare/v1.2.4...v1.3.0) (2026-12-26)
 
 ### ✨ New Features
