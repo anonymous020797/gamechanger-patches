@@ -155,3 +155,112 @@ internal object AccessStateIsLockedFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
 )
+
+// --- Insight thumbnail / blur locks (per-insight green lock + list truncation) ---
+
+/** Domain insight-with-clips thumbnail lock; the insight card reads this to draw the green lock. `public final`. */
+internal object InsightWithClipsThumbnailLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/postgameInsights/Insight\$WithClips;",
+    name = "isThumbnailLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Network insight thumbnail lock (Boolean, server-driven); feeds the domain mapper. `public final`. */
+internal object NetworkGameInsightThumbnailLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameInsight;",
+    name = "isThumbnailLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Boolean;",
+    parameters = emptyList(),
+)
+
+/** Network insight blur flag. `public final`. */
+internal object NetworkGameInsightBlurredFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameInsight;",
+    name = "isBlurred",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+// --- Unified video player content locks (green lock + "Get premium" + blocked playback) ---
+
+/** Clip-with-metadata video lock. `public` (sealed subclass impl of the abstract getLocked). */
+internal object ClipWithMetadataLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$ClipWithMetadata;",
+    name = "getLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Clip-with-playback-data video lock. `public`. */
+internal object ClipWithPlaybackDataLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$ClipWithPlaybackData;",
+    name = "getLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Full-event video lock. `public`. */
+internal object FullEventVideoLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$FullEventVideo;",
+    name = "getLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Live video lock. `public`. */
+internal object LiveVideoLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$Live;",
+    name = "getLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+// --- Blur flags on the other network models (same lock family, for completeness) ---
+
+internal object GameRecapSentenceBlurredFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameRecapSentence;",
+    name = "isBlurred",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+internal object SeasonSummaryInsightBlurredFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerSeasonSummaryInsight;",
+    name = "isBlurred",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+internal object GameStatsBlurredFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameStats;",
+    name = "isBlurred",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+internal object FeaturedSeasonStatsBlurredFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerFeaturedSeasonStats;",
+    name = "isBlurred",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+internal object FeaturedSeasonStatsV2BlurredFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerFeaturedSeasonStatsV2;",
+    name = "isBlurred",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)

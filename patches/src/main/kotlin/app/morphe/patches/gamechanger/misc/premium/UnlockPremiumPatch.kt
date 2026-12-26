@@ -58,5 +58,30 @@ val unlockPremiumPatch = patch(
 
         // Story/reels paywall: every AccessState except UNLOCKED locks the feature.
         AccessStateIsLockedFingerprint.method.returnEarly(false)
+
+        // Insight thumbnail locks + blur: the per-insight green lock and the list truncation
+        // are driven by these flags. Force them unlocked/unblurred.
+        InsightWithClipsThumbnailLockedFingerprint.method.returnEarly(false)
+        // isThumbnailLocked returns java.lang.Boolean (object), so returnEarly(false) does not
+        // box correctly — swap the field load for Boolean.FALSE instead (the existing
+        // return-object then yields FALSE).
+        NetworkGameInsightThumbnailLockedFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
+        )
+        NetworkGameInsightBlurredFingerprint.method.returnEarly(false)
+        GameRecapSentenceBlurredFingerprint.method.returnEarly(false)
+        SeasonSummaryInsightBlurredFingerprint.method.returnEarly(false)
+        GameStatsBlurredFingerprint.method.returnEarly(false)
+        FeaturedSeasonStatsBlurredFingerprint.method.returnEarly(false)
+        FeaturedSeasonStatsV2BlurredFingerprint.method.returnEarly(false)
+
+        // Unified video player content locks: the green premium lock and the "Get premium"
+        // prompt (and the blocked playback) all read getLocked(). Force false on every
+        // content type so videos and videos-tab clips open directly.
+        ClipWithMetadataLockedFingerprint.method.returnEarly(false)
+        ClipWithPlaybackDataLockedFingerprint.method.returnEarly(false)
+        FullEventVideoLockedFingerprint.method.returnEarly(false)
+        LiveVideoLockedFingerprint.method.returnEarly(false)
     }
 }
