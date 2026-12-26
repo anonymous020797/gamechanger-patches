@@ -1,3 +1,9 @@
+## [1.2.3](https://github.com/anonymous020797/morphe-patches/compare/v1.2.2...v1.2.3) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* retarget PepPedia premium unlock to the getActiveSubscriptions exit ([14dd335](https://github.com/anonymous020797/morphe-patches/commit/14dd335af9509cab56fa66f63e1778df33a68670))
+
 ## [1.2.2](https://github.com/anonymous020797/morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-26)
 
 ### 🐛 Bug Fixes

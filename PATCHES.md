@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.2** (`main`) · **2 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.3** (`main`) · **2 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -20,6 +20,6 @@
 
 | Patch | Details |
 |---|---|
-| **Premium Unlock** | Ultimate entitlement: fabricates an active Premium subscription (com.peppedia.pro.yearly, PURCHASED, auto-renewing) inside the OpenIAP purchase query callback, so getActiveSubscriptions, getAvailablePurchases and hasActiveSubscriptions all report a paid account. Unlocks unlimited protocols and inventory, the Half-Life Tracker, AI insights, lab uploads/imports, the interaction checker, audit logs and every other premium gate, and fires the unlockAllOnSubscribe server sync with the fabricated token. |
+| **Premium Unlock** | Ultimate entitlement: fabricates active Premium subscriptions (peppedia.pro.monthly and peppedia.pro.yearly, active and auto-renewing) at the exit of getActiveSubscriptions, after the subscription-id filter, so getActiveSubscriptions and hasActiveSubscriptions both report a paid account. Unlocks unlimited protocols and inventory, the Half-Life Tracker, AI insights, lab uploads/imports, the interaction checker, audit logs and every other premium gate. |
 
 ---
