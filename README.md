@@ -18,12 +18,11 @@ https://github.com/anonymous020797/morphe-patches
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.2.3](https://github.com/anonymous020797/morphe-patches/releases/tag/v1.2.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.3](https://github.com/anonymous020797/morphe-patches/releases/tag/v1.2.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**GameChanger**](PATCHES.md#gamechanger-comgcteammanager) | 1 | `2026.49.0.0` | [`com.gc.teammanager`](https://play.google.com/store/apps/details?id=com.gc.teammanager) |
-| 2 | [**PepPedia**](PATCHES.md#peppedia-orgpeppediapeppedia) | 1 | `2.2.0` | [`org.peppedia.peppedia`](https://play.google.com/store/apps/details?id=org.peppedia.peppedia) |
 <!-- PATCHES_END -->
 
 ## 🔖 Versioning

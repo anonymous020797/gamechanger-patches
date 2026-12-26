@@ -1,9 +1,3 @@
-## [1.2.3](https://github.com/anonymous020797/morphe-patches/compare/v1.2.2...v1.2.3) (2026-12-26)
-
-### 🐛 Bug Fixes
-
-* retarget PepPedia premium unlock to the getActiveSubscriptions exit ([14dd335](https://github.com/anonymous020797/morphe-patches/commit/14dd335af9509cab56fa66f63e1778df33a68670))
-
 ## [1.2.2](https://github.com/anonymous020797/morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-26)
 
 ### 🐛 Bug Fixes
@@ -15,12 +9,6 @@
 ### 🐛 Bug Fixes
 
 * rename patch source to anonymous020797 Patches in bundle metadata ([39cb8d1](https://github.com/anonymous020797/morphe-patches/commit/39cb8d14fcb9750b85f4dc1e662ef442c731d67a))
-
-## [1.2.0](https://github.com/anonymous020797/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-26)
-
-### ✨ New Features
-
-* unlock PepPedia premium by fabricating an active subscription in the OpenIAP query callback ([6beaf67](https://github.com/anonymous020797/morphe-patches/commit/6beaf67fccddeff10190abb284eade3101ad3c70))
 
 ## [1.1.0](https://github.com/anonymous020797/morphe-patches/compare/v1.0.11...v1.1.0) (2026-12-26)
 
