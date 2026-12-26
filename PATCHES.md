@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.1** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.2** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **Unlock premium** | Unlocks GameChanger Premium: premium game recaps, clips and player stats, and removes the paywall access gates from the video tabs. |
+| **Unlock premium** | Unlocks GameChanger Premium: forces the logged-in user to Premium with an active subscription, and removes the paywall gates from recaps, clips, player stats and the video tabs. |
 
 ---

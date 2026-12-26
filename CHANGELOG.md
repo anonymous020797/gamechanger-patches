@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/james-anon/gamechanger-patches/compare/v1.0.1...v1.0.2) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **gamechanger:** unlock premium at the user model, not just the entitlement gate ([a2bb7de](https://github.com/james-anon/gamechanger-patches/commit/a2bb7de698b15b13f0bc04bb0a8151aa179abbad))
+
 ## [1.0.1](https://github.com/james-anon/gamechanger-patches/compare/v1.0.0...v1.0.1) (2026-12-26)
 
 ### 🐛 Bug Fixes
