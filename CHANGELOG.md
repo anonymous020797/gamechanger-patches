@@ -1,3 +1,9 @@
+## [1.0.8](https://github.com/james-anon/gamechanger-patches/compare/v1.0.7...v1.0.8) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* unlock team stat tiers, spray charts, scorekeeping and staff role gates ([d978efc](https://github.com/james-anon/gamechanger-patches/commit/d978efce9e42dc9f152fee6c98d93ca13b446bf5))
+
 ## [1.0.7](https://github.com/james-anon/gamechanger-patches/compare/v1.0.6...v1.0.7) (2026-12-26)
 
 ### 🐛 Bug Fixes
