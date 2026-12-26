@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/james-anon/gamechanger-patches/compare/v1.0.5...v1.0.6) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* patch AccessState.getRequiresFamilyAccess to bypass AccessWall redirect ([36919c3](https://github.com/james-anon/gamechanger-patches/commit/36919c38c2a6e277776b967cc6eb21592e0d9281))
+
 ## [1.0.5](https://github.com/james-anon/gamechanger-patches/compare/v1.0.4...v1.0.5) (2026-12-26)
 
 ### 🐛 Bug Fixes
