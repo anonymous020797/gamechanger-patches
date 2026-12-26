@@ -191,6 +191,19 @@ internal object AccessStateIsLockedFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+/**
+ * Family-access gate checked by the video navigator before opening the player. If true, it
+ * routes to an AccessWallFragment instead of playback (causing the blank white screen).
+ * Returns true for REQUIRES_CONFIRMED_MEMBER or MEMBERSHIP_PENDING. Force false. `public final`.
+ */
+internal object AccessStateRequiresFamilyAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/AccessState;",
+    name = "getRequiresFamilyAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
 // --- Insight thumbnail / blur locks (per-insight green lock + list truncation) ---
 
 /** Domain insight-with-clips thumbnail lock; the insight card reads this to draw the green lock. `public final`. */

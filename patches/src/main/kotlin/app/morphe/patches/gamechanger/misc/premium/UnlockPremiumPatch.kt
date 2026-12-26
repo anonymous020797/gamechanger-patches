@@ -71,6 +71,9 @@ val unlockPremiumPatch = patch(
 
         // Story/reels paywall: every AccessState except UNLOCKED locks the feature.
         AccessStateIsLockedFingerprint.method.returnEarly(false)
+        // Family-access gate: the video navigator routes to an AccessWall (blank screen) when
+        // this is true. Force false so reels/highlights open the player directly.
+        AccessStateRequiresFamilyAccessFingerprint.method.returnEarly(false)
 
         // Insight thumbnail locks + blur: the per-insight green lock and the list truncation
         // are driven by these flags. Force them unlocked/unblurred.
