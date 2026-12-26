@@ -1,3 +1,9 @@
+## [1.0.9](https://github.com/james-anon/gamechanger-patches/compare/v1.0.8...v1.0.9) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* unlock group-based staff role, player reel access and family-access DTO flags ([3cafb36](https://github.com/james-anon/gamechanger-patches/commit/3cafb36548541e41ea54b6b244df352d3f88f3df))
+
 ## [1.0.8](https://github.com/james-anon/gamechanger-patches/compare/v1.0.7...v1.0.8) (2026-12-26)
 
 ### 🐛 Bug Fixes
