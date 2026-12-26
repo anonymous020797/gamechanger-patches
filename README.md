@@ -19,22 +19,11 @@ https://github.com/james-anon/gamechanger-patches
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/james-anon/gamechanger-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-<!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END
-     comment blocks entirely. -->
-
-### GameChanger (`com.gc.teammanager`)
-
-Supported versions: **2026.49.0.0**
-
-| Patch | Details |
-|---|---|
-| [**Unlock premium**](patches/src/main/kotlin/app/morphe/patches/gamechanger/misc/premium/UnlockPremiumPatch.kt) | Unlocks GameChanger Premium: premium game recaps, clips and player stats, and removes the paywall access gates from the video tabs. |
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**GameChanger**](PATCHES.md#gamechanger-comgcteammanager) | 1 | `2026.49.0.0` | [`com.gc.teammanager`](https://play.google.com/store/apps/details?id=com.gc.teammanager) |
 <!-- PATCHES_END -->
 
 ## 🔖 Versioning
