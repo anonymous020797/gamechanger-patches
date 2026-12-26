@@ -15,7 +15,7 @@ group = "app.morphe"
 patches {
     about {
         name = "anonymous020797 Patches"
-        description = "Premium unlock and quality-of-life patches for GameChanger and PepPedia"
+        description = "Premium unlock and quality-of-life patches"
         source = "git@github.com:anonymous020797/morphe-patches.git"
         author = "anonymous020797"
         contact = "na"

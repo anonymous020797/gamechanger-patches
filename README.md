@@ -4,7 +4,7 @@
 ![Patches](https://img.shields.io/badge/patches-2-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-GPLv3-green?style=for-the-badge)
 
-Premium unlock and quality-of-life patches for **GameChanger** (`com.gc.teammanager`) and **PepPedia** (`org.peppedia.peppedia`), built for Morphe and released with semantic versioning. 
+Premium unlock and quality-of-life patches, built for Morphe and released with semantic versioning. 
 ## 📥 How to use these patches
 
 Click the button below, or manually add this repo url to Morphe Manager:
