@@ -262,44 +262,6 @@ internal object NetworkGameInsightBlurredFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
-// --- Unified video player content locks (green lock + "Get premium" + blocked playback) ---
-
-/** Clip-with-metadata video lock. `public` (sealed subclass impl of the abstract getLocked). */
-internal object ClipWithMetadataLockedFingerprint : Fingerprint(
-    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$ClipWithMetadata;",
-    name = "getLocked",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    returnType = "Z",
-    parameters = emptyList(),
-)
-
-/** Clip-with-playback-data video lock. `public`. */
-internal object ClipWithPlaybackDataLockedFingerprint : Fingerprint(
-    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$ClipWithPlaybackData;",
-    name = "getLocked",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    returnType = "Z",
-    parameters = emptyList(),
-)
-
-/** Full-event video lock. `public`. */
-internal object FullEventVideoLockedFingerprint : Fingerprint(
-    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$FullEventVideo;",
-    name = "getLocked",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    returnType = "Z",
-    parameters = emptyList(),
-)
-
-/** Live video lock. `public`. */
-internal object LiveVideoLockedFingerprint : Fingerprint(
-    definingClass = "Lcom/gc/androdyssey/models/UnifiedVideoPlayerContentType\$Live;",
-    name = "getLocked",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    returnType = "Z",
-    parameters = emptyList(),
-)
-
 // --- Blur flags on the other network models (same lock family, for completeness) ---
 
 internal object GameRecapSentenceBlurredFingerprint : Fingerprint(
@@ -647,4 +609,101 @@ internal object FullEventAudienceAuthorizedFingerprint : Fingerprint(
         "Lcom/gc/androdyssey/models/UserId;",
         "Lcom/gc/androdyssey/models/UserId;",
     ),
+)
+
+// --- Direct AccessWallState.teamMemberFlag (field c) reads — god mode (v1.0.12) ---
+// The wall kill switch forces Ltc/H.* and AccessWallState.d, but the sites below read the
+// member-flag FIELD directly with iget-boolean, bypassing every forced method. Each read
+// is swapped for `const/4 vDEST, 1` so the branch that follows always sees an entitled
+// member. Indices/registers verified against the 2026.49 APK bytecode.
+
+/** Team-home stats stream (coroutine emit). Read @374 into v1. `public final`. */
+internal object CdN1EmitMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "Lcd/n1;",
+    name = "emit",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Lkotlin/coroutines/Continuation;"),
+)
+
+/** R8-shaded 5-arg utility reading the wall state. Read @22 into v3. `public`. */
+internal object MaterialInternalAOMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/material/internal/a;",
+    name = "o",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(
+        "Ljava/lang/Object;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/Object;",
+    ),
+)
+
+/** Team-home stats tab wall builder. Read @17 into v2. `public static final`. */
+internal object ZgGAMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "Lzg/g;",
+    name = "a",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Ljava/util/ArrayList;",
+    parameters = listOf(
+        "Lzg/g;",
+        "Ljava/util/ArrayList;",
+        "Lcom/gc/androdyssey/models/AdminTeam;",
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+    ),
+)
+
+/** Player-profile stats wall builder. Read @80 into v2. `public static final`. */
+internal object LdtA0SMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "LDt/A0;",
+    name = "s",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Ljava/util/List;",
+    parameters = listOf(
+        "LDt/A0;",
+        "Lcom/gc/androdyssey/models/PlayerId;",
+        "Lcom/gc/androdyssey/models/TeamId;",
+        "Lcom/gc/androdyssey/models/Sport;",
+        "Z",
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+        "Z",
+    ),
+)
+
+/** Second wall-state stream (coroutine emit). Read @1196 into v2. `public final`. */
+internal object BmUEmitMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "Lbm/u;",
+    name = "emit",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Lkotlin/coroutines/Continuation;"),
+)
+
+/** Info tab composable gate. Read @239 into v11. `public`. */
+internal object InfoComposeFragmentMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/feature/infotab/impl/InfoComposeFragment;",
+    name = "Composable",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf("Landroidx/compose/runtime/m;", "I"),
+)
+
+/** Reel resolver access mapper. Read @26 into v3. `public final`. */
+internal object KuUMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "Lku/U;",
+    name = "b",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/AccessState;",
+    parameters = listOf("Lcom/gc/androdyssey/models/AccessState;"),
+)
+
+/** Wall-state consumer (Function1). Reads @247/@264/@281 into v2. `public final`. */
+internal object TJBFInvokeMemberFlagReadFingerprint : Fingerprint(
+    definingClass = "LTJ/b;",
+    name = "invoke",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
 )

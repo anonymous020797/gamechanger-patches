@@ -13,11 +13,12 @@ import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val unlockPremiumPatch = patch(
-    name = "Unlock premium",
-    description = "Unlocks GameChanger Premium: forces the logged-in user to Premium with an " +
-        "active subscription, and removes the paywall gates from recaps, clips, player stats " +
-        "and the video tabs.",
+val godModePatch = patch(
+    name = "God mode",
+    description = "Ultimate entitlement: forces Premium + subscribed + staff on every team and " +
+        "unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. " +
+        "Kills every access wall, paywall, green lock and blur — including the audience " +
+        "authorization gates and direct member-flag reads that bypass the wall utility.",
 ) {
     compatibleWith(AppCompatibilities.GAMECHANGER)
 
@@ -107,14 +108,6 @@ val unlockPremiumPatch = patch(
         GameStatsBlurredFingerprint.method.returnEarly(false)
         FeaturedSeasonStatsBlurredFingerprint.method.returnEarly(false)
         FeaturedSeasonStatsV2BlurredFingerprint.method.returnEarly(false)
-
-        // Unified video player content locks: the green premium lock and the "Get premium"
-        // prompt (and the blocked playback) all read getLocked(). Force false on every
-        // content type so videos and videos-tab clips open directly.
-        ClipWithMetadataLockedFingerprint.method.returnEarly(false)
-        ClipWithPlaybackDataLockedFingerprint.method.returnEarly(false)
-        FullEventVideoLockedFingerprint.method.returnEarly(false)
-        LiveVideoLockedFingerprint.method.returnEarly(false)
 
         // --- Team-level entitlements (stats, spray charts, scorekeeping, streaming) ---
         // All eight getters are `iget-object v0, <field>; return-object v0`; swap the load
@@ -214,5 +207,21 @@ val unlockPremiumPatch = patch(
         // Full-event gate: false => Jg/q locked marker => ArchiveVideo wall effect.
         // Jg/p.g is the only Jg/q producer, so this unlocks every archive video.
         FullEventAudienceAuthorizedFingerprint.method.returnEarly(true)
+
+        // --- Direct AccessWallState.teamMemberFlag (field c) reads (god mode) ---
+        // These sites iget-boolean the member-flag field directly, bypassing the forced
+        // Ltc/H.* and AccessWallState.d methods. Swap each read for const/4 1 so the
+        // following branch always takes the entitled path. Indices/registers verified
+        // against the 2026.49 APK bytecode.
+        CdN1EmitMemberFlagReadFingerprint.method.replaceInstruction(374, "const/4 v1, 1")
+        MaterialInternalAOMemberFlagReadFingerprint.method.replaceInstruction(22, "const/4 v3, 1")
+        ZgGAMemberFlagReadFingerprint.method.replaceInstruction(17, "const/4 v2, 1")
+        LdtA0SMemberFlagReadFingerprint.method.replaceInstruction(80, "const/4 v2, 1")
+        BmUEmitMemberFlagReadFingerprint.method.replaceInstruction(1196, "const/4 v2, 1")
+        InfoComposeFragmentMemberFlagReadFingerprint.method.replaceInstruction(239, "const/4 v11, 1")
+        KuUMemberFlagReadFingerprint.method.replaceInstruction(26, "const/4 v3, 1")
+        TJBFInvokeMemberFlagReadFingerprint.method.replaceInstruction(247, "const/4 v2, 1")
+        TJBFInvokeMemberFlagReadFingerprint.method.replaceInstruction(264, "const/4 v2, 1")
+        TJBFInvokeMemberFlagReadFingerprint.method.replaceInstruction(281, "const/4 v2, 1")
     }
 }
