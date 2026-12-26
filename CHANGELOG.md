@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/james-anon/gamechanger-patches/compare/v1.0.0...v1.0.1) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **gamechanger:** correct premium fingerprint access flags ([75ec3ad](https://github.com/james-anon/gamechanger-patches/commit/75ec3ad794e94a64afdd256410a55e37b0ba1e97))
+
 ## 1.0.0 (2026-12-26)
 
 ### ✨ New Features
