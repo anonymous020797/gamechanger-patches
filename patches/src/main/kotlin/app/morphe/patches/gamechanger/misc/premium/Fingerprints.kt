@@ -23,6 +23,32 @@ internal object IsPremiumAccessLevelFingerprint : Fingerprint(
     parameters = listOf("Lcom/gc/androdyssey/models/UserAccessLevel;"),
 )
 
+/**
+ * The domain user model's access level. Read directly by ~20 call sites (feature
+ * gates, badges, video tabs) that never route through [IsPremiumAccessLevelFingerprint],
+ * so forcing this to PREMIUM is what actually unlocks the UI after login.
+ * `public final`, body is `iget-object v0, accessLevel; return-object v0`.
+ */
+internal object LoggedInUserGetAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/LoggedInUser;",
+    name = "getAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/UserAccessLevel;",
+    parameters = emptyList(),
+)
+
+/**
+ * The domain user model's subscription flag. Read directly by several call sites;
+ * forced true so the app treats the account as subscribed. `public final`.
+ */
+internal object LoggedInUserGetHasSubscriptionFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/LoggedInUser;",
+    name = "getHasSubscription",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
 /** Video tab clips list: gates the premium clip tray behind a paid subscription. `private final`. */
 internal object TeamClipsHasPremiumAccessFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/ui/video/clip/TeamClipsListComposeFragment;",
