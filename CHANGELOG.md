@@ -1,3 +1,9 @@
+## [1.2.4](https://github.com/anonymous020797/morphe-patches/compare/v1.2.3...v1.2.4) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* drop premium unlock patch module and app compatibility entry ([e052d5c](https://github.com/anonymous020797/morphe-patches/commit/e052d5ca373e43ee990b3ea2a964f011f52e5b49))
+
 ## [1.2.2](https://github.com/anonymous020797/morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-26)
 
 ### 🐛 Bug Fixes
