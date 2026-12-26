@@ -1,3 +1,9 @@
+## [1.0.3](https://github.com/james-anon/gamechanger-patches/compare/v1.0.2...v1.0.3) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **gamechanger:** unlock the insights paywall and story/reels locks ([598cde6](https://github.com/james-anon/gamechanger-patches/commit/598cde639f40c72155aa80c0148dde3f1765ffac))
+
 ## [1.0.2](https://github.com/james-anon/gamechanger-patches/compare/v1.0.1...v1.0.2) (2026-12-26)
 
 ### 🐛 Bug Fixes
