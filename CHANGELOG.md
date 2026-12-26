@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/anonymous020797/morphe-patches/compare/v1.2.4...v1.3.0) (2026-12-26)
+
+### ✨ New Features
+
+* **gamechanger:** add role options and centralize wall overrides ([27dde79](https://github.com/anonymous020797/morphe-patches/commit/27dde7996372a2d8f22068d9e73d83b7f345b320))
+
 ## [1.2.4](https://github.com/anonymous020797/morphe-patches/compare/v1.2.3...v1.2.4) (2026-12-26)
 
 ### 🐛 Bug Fixes
