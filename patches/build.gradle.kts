@@ -16,7 +16,7 @@ patches {
     about {
         name = "GameChanger Patches"
         description = "Premium unlock and quality-of-life patches for GameChanger"
-        source = "git@github.com:anonymous/gamechanger-patches.git"
+        source = "git@github.com:anonymous/morphe-patches.git"
         author = "anonymous"
         contact = "na"
         website = "na"

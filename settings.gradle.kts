@@ -1,4 +1,4 @@
-rootProject.name = "gamechanger-patches"
+rootProject.name = "morphe-patches"
 
 pluginManagement {
     repositories {

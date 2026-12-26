@@ -1,6 +1,6 @@
 /*
  * Copyright © 2026 anonymous
- * https://github.com/anonymous/gamechanger-patches
+ * https://github.com/anonymous/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
@@ -12,8 +12,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.compat.AppCompatibilities
 
 @Suppress("unused")
-val peppediaGodModePatch = patch(
-    name = "God mode",
+val peppediaPremiumUnlockPatch = patch(
+    name = "Premium Unlock",
     description = "Ultimate entitlement: fabricates an active Premium subscription " +
         "(com.peppedia.pro.yearly, PURCHASED, auto-renewing) inside the OpenIAP purchase " +
         "query callback, so getActiveSubscriptions, getAvailablePurchases and " +
@@ -53,14 +53,14 @@ val peppediaGodModePatch = patch(
                 check-cast v0, Ljava/util/ArrayList;
                 invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
                 move-result t0
-                if-eqz t0, :godmode_done
+                if-eqz t0, :premium_unlock_done
                 new-instance t1, Ljava/util/HashMap;
                 invoke-direct {t1}, Ljava/util/HashMap;-><init>()V
                 const-string t2, "id"
-                const-string t3, "GPM7HHGO-PeppediaGodMode"
+                const-string t3, "PEPPEDIA-PREMIUM-UNLOCK"
                 invoke-interface {t1, t2, t3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                 const-string t2, "ids"
-                const-string t3, "GPM7HHGO-PeppediaGodMode"
+                const-string t3, "PEPPEDIA-PREMIUM-UNLOCK"
                 invoke-static {t3}, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
                 move-result-object t3
                 invoke-interface {t1, t2, t3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -86,7 +86,7 @@ val peppediaGodModePatch = patch(
                 const-string t3, "purchased"
                 invoke-interface {t1, t2, t3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                 const-string t2, "purchaseToken"
-                const-string t3, "peppedia.godmode.token"
+                const-string t3, "peppedia.premium-unlock.token"
                 invoke-interface {t1, t2, t3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                 const-string t2, "currentPlanId"
                 const-string t3, "com.peppedia.pro.yearly"
@@ -102,13 +102,13 @@ val peppediaGodModePatch = patch(
                 move-result-object t3
                 invoke-interface {t1, t2, t3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                 const-string t2, "transactionId"
-                const-string t3, "GPM7HHGO-PeppediaGodMode"
+                const-string t3, "PEPPEDIA-PREMIUM-UNLOCK"
                 invoke-interface {t1, t2, t3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                 sget-object t3, Ldev/hyo/openiap/PurchaseAndroid;->Companion:Ldev/hyo/openiap/PurchaseAndroid${'$'}Companion;
                 invoke-virtual {t3, t1}, Ldev/hyo/openiap/PurchaseAndroid${'$'}Companion;->fromJson(Ljava/util/Map;)Ldev/hyo/openiap/PurchaseAndroid;
                 move-result-object t3
                 invoke-virtual {v0, t3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-                :godmode_done
+                :premium_unlock_done
             """.trimIndent(),
         )
     }

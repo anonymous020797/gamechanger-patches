@@ -151,7 +151,7 @@ If you are not running on GitHub Actions, or you want to cut a release locally:
 ./gradlew generatePatchesList
 # 3. Stamp the index with the version and refresh the docs:
 jq '.version="1.1.0"' patches-list.json > tmp.json && mv tmp.json patches-list.json
-python3 .github/scripts/generate_patches_readme.py anonymous/gamechanger-patches main patches-list.json README.md
+python3 .github/scripts/generate_patches_readme.py anonymous/morphe-patches main patches-list.json README.md
 # 4. Commit, tag, and push:
 git commit -am "chore: Release v1.1.0"
 git tag v1.1.0

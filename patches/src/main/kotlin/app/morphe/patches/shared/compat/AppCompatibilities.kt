@@ -1,6 +1,6 @@
 /*
  * Copyright © 2026 anonymous
- * https://github.com/anonymous/gamechanger-patches
+ * https://github.com/anonymous/morphe-patches
  * SPDX-License-Identifier: GPL-3.0-only
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
