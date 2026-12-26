@@ -204,6 +204,35 @@ internal object AccessStateRequiresFamilyAccessFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+// --- Video tab reel/highlight section locks (green lock + AccessWall redirect) ---
+
+/**
+ * Game highlight reel DTO access state. The server sends a locked AccessState and the video
+ * tab's game-highlights section compares it against UNLOCKED to draw the green lock and route
+ * clicks to the AccessWall. Force UNLOCKED. `public final`, body is
+ * `iget-object v0, accessState; return-object v0`.
+ */
+internal object GameHighlightReelDtoGetAccessStateFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/GameHighlightReelDto;",
+    name = "getAccessState",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/AccessState;",
+    parameters = emptyList(),
+)
+
+/**
+ * Player game reel tile DTO access state. Feeds the video tab's player-reels section (with a
+ * null->UNKNOWN fallback). Force UNLOCKED so the green lock and AccessWall redirect disappear.
+ * `public final`, body is `iget-object v0, accessState; return-object v0`.
+ */
+internal object PlayerGameReelTileDtoGetAccessStateFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/PlayerGameReelTileDto;",
+    name = "getAccessState",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/AccessState;",
+    parameters = emptyList(),
+)
+
 // --- Insight thumbnail / blur locks (per-insight green lock + list truncation) ---
 
 /** Domain insight-with-clips thumbnail lock; the insight card reads this to draw the green lock. `public final`. */

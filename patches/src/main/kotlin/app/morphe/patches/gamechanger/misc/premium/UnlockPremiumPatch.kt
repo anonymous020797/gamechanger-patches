@@ -75,6 +75,22 @@ val unlockPremiumPatch = patch(
         // this is true. Force false so reels/highlights open the player directly.
         AccessStateRequiresFamilyAccessFingerprint.method.returnEarly(false)
 
+        // Video tab reel/highlight section locks: the server sends a locked AccessState on these
+        // DTOs and the section renderers compare it against UNLOCKED directly (bypassing
+        // isLocked()). Force UNLOCKED so the green lock, the AccessWall redirect, and the blank
+        // player all disappear. Body is `iget-object v0, accessState; return-object v0`; swap
+        // the load for the UNLOCKED constant.
+        GameHighlightReelDtoGetAccessStateFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/AccessState;->UNLOCKED:" +
+                "Lcom/gc/androdyssey/models/AccessState;",
+        )
+        PlayerGameReelTileDtoGetAccessStateFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/AccessState;->UNLOCKED:" +
+                "Lcom/gc/androdyssey/models/AccessState;",
+        )
+
         // Insight thumbnail locks + blur: the per-insight green lock and the list truncation
         // are driven by these flags. Force them unlocked/unblurred.
         InsightWithClipsThumbnailLockedFingerprint.method.returnEarly(false)
