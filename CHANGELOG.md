@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/james-anon/gamechanger-patches/compare/v1.0.11...v1.1.0) (2026-12-26)
+
+### ✨ New Features
+
+* god mode rename, dead getLocked removal, direct member-flag reads ([3f2fd51](https://github.com/james-anon/gamechanger-patches/commit/3f2fd5161e7a30b206abfa375ba5956dac422f48))
+
 ## [1.0.11](https://github.com/james-anon/gamechanger-patches/compare/v1.0.10...v1.0.11) (2026-12-26)
 
 ### 🐛 Bug Fixes

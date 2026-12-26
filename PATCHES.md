@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.11** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **Unlock premium** | Unlocks GameChanger Premium: forces the logged-in user to Premium with an active subscription, and removes the paywall gates from recaps, clips, player stats and the video tabs. |
+| **God mode** | Ultimate entitlement: forces Premium + subscribed + staff on every team and unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. Kills every access wall, paywall, green lock and blur — including the audience authorization gates and direct member-flag reads that bypass the wall utility. |
 
 ---
