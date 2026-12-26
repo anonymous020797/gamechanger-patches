@@ -1,6 +1,6 @@
 # 🧩 GameChanger Patches
 
-[![Add to Morphe](https://img.shields.io/badge/Add%20to-Morphe-6d4aff?style=for-the-badge)](https://morphe.software/add-source?github=anonymous/gamechanger-patches)
+[![Add to Morphe](https://img.shields.io/badge/Add%20to-Morphe-6d4aff?style=for-the-badge)](https://morphe.software/add-source?github=james-anon/gamechanger-patches)
 ![Patches](https://img.shields.io/badge/patches-1-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-GPLv3-green?style=for-the-badge)
 
@@ -10,9 +10,9 @@ Premium unlock and quality-of-life patches for **GameChanger** (`com.gc.teammana
 
 Click the button below, or manually add this repo url to Morphe Manager:
 
-https://github.com/anonymous/gamechanger-patches
+https://github.com/james-anon/gamechanger-patches
 
-<a href="https://morphe.software/add-source?github=anonymous/gamechanger-patches">
+<a href="https://morphe.software/add-source?github=james-anon/gamechanger-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
