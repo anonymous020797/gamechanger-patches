@@ -1,3 +1,9 @@
+## [1.0.7](https://github.com/james-anon/gamechanger-patches/compare/v1.0.6...v1.0.7) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* force reel/highlight DTO AccessState to UNLOCKED ([5a9b7c7](https://github.com/james-anon/gamechanger-patches/commit/5a9b7c7604173aff58293dc88158d99e6afac0a8))
+
 ## [1.0.6](https://github.com/james-anon/gamechanger-patches/compare/v1.0.5...v1.0.6) (2026-12-26)
 
 ### 🐛 Bug Fixes
