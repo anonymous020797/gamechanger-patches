@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T07:57:28",
-  "description": "## [1.0.10](https://github.com/james-anon/gamechanger-patches/compare/v1.0.9...v1.0.10) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* force access-wall entitlement checks and disable per-feature wall decisions ([90eb1c6](https://github.com/james-anon/gamechanger-patches/commit/90eb1c69728cb5d21e8915075e71f0a489bab18e))",
-  "download_url": "https://github.com/james-anon/gamechanger-patches/releases/download/v1.0.10/patches-1.0.10.mpp",
+  "created_at": "2026-12-26T08:18:36",
+  "description": "## [1.0.11](https://github.com/james-anon/gamechanger-patches/compare/v1.0.10...v1.0.11) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* force video playback audience authorization gates ([855a688](https://github.com/james-anon/gamechanger-patches/commit/855a688ea39f7cc12aba33da74e549530bda121d))",
+  "download_url": "https://github.com/james-anon/gamechanger-patches/releases/download/v1.0.11/patches-1.0.11.mpp",
   "signature_download_url": "",
-  "version": "1.0.10"
+  "version": "1.0.11"
 }
