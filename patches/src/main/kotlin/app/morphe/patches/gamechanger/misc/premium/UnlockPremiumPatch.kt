@@ -45,6 +45,18 @@ val unlockPremiumPatch = patch(
         GameRecapRequiresPremiumFingerprint.method.returnEarly(false)
         GameStatsRequiresPremiumFingerprint.method.returnEarly(false)
         SeasonSummaryRequiresPremiumFingerprint.method.returnEarly(false)
+        GameInsightsRequiresPremiumFingerprint.method.returnEarly(false)
         FeaturedSeasonStatsHasPremiumFingerprint.method.returnEarly(true)
+
+        // Insights paywall: the server sends showPaywall per player entry and the UI compares
+        // it against Boolean.TRUE. Force the getter to FALSE. Body is
+        // `iget-object v0, showPaywall; return-object v0`; swap the load for Boolean.FALSE.
+        PlayerInsightsEntryShowPaywallFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
+        )
+
+        // Story/reels paywall: every AccessState except UNLOCKED locks the feature.
+        AccessStateIsLockedFingerprint.method.returnEarly(false)
     }
 }

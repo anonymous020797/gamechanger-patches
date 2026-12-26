@@ -120,3 +120,38 @@ internal object FeaturedSeasonStatsHasPremiumFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
 )
+
+/** Player game insights carry a per-item premium flag; the insights tab paywall reads it. `public final`. */
+internal object GameInsightsRequiresPremiumFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameInsights;",
+    name = "getRequiresPremium",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/**
+ * Server-driven paywall flag on each player's insights entry. The insights UI compares it
+ * against Boolean.TRUE to decide whether to show the paywall, so force it to FALSE.
+ * `public final`, body is `iget-object v0, showPaywall; return-object v0`.
+ */
+internal object PlayerInsightsEntryShowPaywallFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/postgameInsights/PlayerInsightsEntryV2;",
+    name = "getShowPaywall",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/Boolean;",
+    parameters = emptyList(),
+)
+
+/**
+ * Generic lock state for the season/game story and game reels features: every value except
+ * UNLOCKED (PAYWALL_PREMIUM, PAYWALL_PLUS, MEMBERSHIP_PENDING, ...) counts as locked and
+ * shows a paywall. Force isLocked false so those features never gate. `public final`.
+ */
+internal object AccessStateIsLockedFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/AccessState;",
+    name = "isLocked",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
