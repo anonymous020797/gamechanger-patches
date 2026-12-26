@@ -13,6 +13,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 /**
  * Central entitlement gate. Returns true only when the user's [UserAccessLevel]
  * is PREMIUM, so every premium feature in the app funnels through it.
+ * Bytecode: `public static final` (flags 25).
  */
 internal object IsPremiumAccessLevelFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/models/LoggedInUserKt;",
@@ -22,65 +23,74 @@ internal object IsPremiumAccessLevelFingerprint : Fingerprint(
     parameters = listOf("Lcom/gc/androdyssey/models/UserAccessLevel;"),
 )
 
-/** Video tab clips list: gates the premium clip tray behind a paid subscription. */
+/** Video tab clips list: gates the premium clip tray behind a paid subscription. `private final`. */
 internal object TeamClipsHasPremiumAccessFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/ui/video/clip/TeamClipsListComposeFragment;",
     name = "getHasPremiumAccess",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )
 
-/** Event clips list: same premium clip gate for a single game/event. */
+/** Event clips list: same premium clip gate for a single game/event. `private final`. */
 internal object EventClipsHasPremiumAccessFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/ui/video/eventVideoTab/EventClipsListComposeFragment;",
     name = "getHasPremiumAccess",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )
 
-/** Event video tab: gates the premium video tray for a single game/event. */
+/** Event video tab: gates the premium video tray for a single game/event. `private final`. */
 internal object EventVideoTabHasPremiumAccessFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/ui/video/eventVideoTab/EventVideoTabComposeFragment;",
     name = "getHasPremiumAccess",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )
 
-/** Team video tab: gates the premium video tray for a whole team. */
+/** Team video tab: gates the premium video tray for a whole team. `private final`. */
 internal object TeamVideoTabHasPremiumAccessFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/ui/video/teamVideoTab/TeamVideoTabComposeFragment;",
     name = "getHasPremiumAccess",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )
 
-/** Written game recaps are a Premium feature for non-Premium viewers. */
+/** Written game recaps are a Premium feature for non-Premium viewers. `public final`. */
 internal object GameRecapRequiresPremiumFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameRecap;",
     name = "getRequiresPremium",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )
 
-/** Player game stats carry a per-item premium flag. */
+/** Player game stats carry a per-item premium flag. `public final`. */
 internal object GameStatsRequiresPremiumFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerGameStats;",
     name = "getRequiresPremium",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )
 
-/** Player season summaries carry a per-item premium flag. */
+/** Player season summaries carry a per-item premium flag. `public final`. */
 internal object SeasonSummaryRequiresPremiumFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerSeasonSummary;",
     name = "getRequiresPremium",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Featured season stats carry a premium flag. `public final`. */
+internal object FeaturedSeasonStatsHasPremiumFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkPlayerFeaturedSeasonStats;",
+    name = "getHasPremium",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
     parameters = emptyList(),
 )

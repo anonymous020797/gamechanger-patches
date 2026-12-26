@@ -33,5 +33,6 @@ val unlockPremiumPatch = patch(
         GameRecapRequiresPremiumFingerprint.method.returnEarly(false)
         GameStatsRequiresPremiumFingerprint.method.returnEarly(false)
         SeasonSummaryRequiresPremiumFingerprint.method.returnEarly(false)
+        FeaturedSeasonStatsHasPremiumFingerprint.method.returnEarly(true)
     }
 }
