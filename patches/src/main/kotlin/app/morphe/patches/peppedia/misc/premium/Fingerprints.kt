@@ -11,27 +11,30 @@ import app.morphe.patcher.Fingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
 /**
- * The single chokepoint every purchase/subscription query flows through.
+ * The single exit of PepPedia's active-subscription query.
  *
  * PepPedia bills with Nitro IAP (`com.margelo.nitro.iap.HybridRnIap`) on top of
- * OpenIAP (`dev.hyo.openiap`). Both `getActiveSubscriptions` and
- * `getAvailablePurchases` (and therefore `hasActiveSubscriptions`, which just
- * checks the former for emptiness) end up in `HelpersKt.queryPurchases`, whose
- * billing callback maps `PurchaseDetails` -> `PurchaseAndroid` and resumes the
- * coroutine with the list. This listener is that callback: patching it to append
- * a fabricated active premium subscription unlocks every client-side gate at
- * once — the JS side sees `hasActiveSubscription == true`, the purchase lists
- * are non-empty, and the `unlockAllOnSubscribe` sync fires with the token.
+ * OpenIAP (`dev.hyo.openiap`). JS calls `getActiveSubscriptions`, whose coroutine
+ * (`OpenIapModule$getActiveSubscriptions$1$1.invokeSuspend`) runs
+ * `HelpersKt.queryPurchases`, filters by the requested subscription ids, and maps
+ * every remaining `PurchaseAndroid` through `BillingConvertersKt.toActiveSubscription`
+ * into a final `ArrayList<ActiveSubscription>` (v5) that is returned as-is.
+ * `hasActiveSubscriptions` simply delegates to this same Function2 and negates
+ * `isEmpty()`, so appending a fabricated ActiveSubscription right before the final
+ * `check-cast`/`return-object` unlocks every client-side entitlement gate at once —
+ * after both the subscription-id filter and the ProductDetails cache check, so no
+ * cached Play product is required for the fabricated SKU.
  *
- * Bytecode: `public final`, params `(BillingResult, List)`.
+ * Bytecode: `public final`, params `(Object)`, returns `Object`. Instruction 254 of
+ * the 2.2.0 classes6.dex is `check-cast v5, Ljava/util/List;` followed by
+ * `return-object v5`.
  */
-internal object QueryPurchasesResponseListenerFingerprint : Fingerprint(
-    definingClass = "Ldev/hyo/openiap/helpers/HelpersKt\$queryPurchases\$2\$1;",
-    name = "onQueryPurchasesResponse",
+internal object GetActiveSubscriptionsResponseFingerprint : Fingerprint(
+    definingClass = "Ldev/hyo/openiap/OpenIapModule\$getActiveSubscriptions\$1\$1;",
+    name = "invokeSuspend",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
+    returnType = "Ljava/lang/Object;",
     parameters = listOf(
-        "Lcom/android/billingclient/api/BillingResult;",
-        "Ljava/util/List;",
+        "Ljava/lang/Object;",
     ),
 )
