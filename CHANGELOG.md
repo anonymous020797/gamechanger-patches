@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/james-anon/gamechanger-patches/compare/v1.0.3...v1.0.4) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* unlock insight locks, video locks and blur flags ([55edb4c](https://github.com/james-anon/gamechanger-patches/commit/55edb4c296148f00a2549b388213de903faec00d))
+
 ## [1.0.3](https://github.com/james-anon/gamechanger-patches/compare/v1.0.2...v1.0.3) (2026-12-26)
 
 ### 🐛 Bug Fixes
