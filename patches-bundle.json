@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T17:07:35",
-  "description": "## [1.2.2](https://github.com/anonymous020797/morphe-patches/compare/v1.2.1...v1.2.2) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* drop app enumeration from source descriptions ([d5ad62e](https://github.com/anonymous020797/morphe-patches/commit/d5ad62e353ab9a6af94b49b3bf3ed81412f4f93a))",
-  "download_url": "https://github.com/anonymous020797/morphe-patches/releases/download/v1.2.2/patches-1.2.2.mpp",
+  "created_at": "2026-12-26T17:24:43",
+  "description": "## [1.2.3](https://github.com/anonymous020797/morphe-patches/compare/v1.2.2...v1.2.3) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* retarget PepPedia premium unlock to the getActiveSubscriptions exit ([14dd335](https://github.com/anonymous020797/morphe-patches/commit/14dd335af9509cab56fa66f63e1778df33a68670))",
+  "download_url": "https://github.com/anonymous020797/morphe-patches/releases/download/v1.2.3/patches-1.2.3.mpp",
   "signature_download_url": "",
-  "version": "1.2.2"
+  "version": "1.2.3"
 }
