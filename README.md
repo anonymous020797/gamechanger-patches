@@ -1,25 +1,24 @@
-# 🧩 GameChanger Patches
+# 🧩 Morphe Patches
 
-[![Add to Morphe](https://img.shields.io/badge/Add%20to-Morphe-6d4aff?style=for-the-badge)](https://morphe.software/add-source?github=james-anon/morphe-patches)
-![Patches](https://img.shields.io/badge/patches-1-blue?style=for-the-badge)
+[![Add to Morphe](https://img.shields.io/badge/Add%20to-Morphe-6d4aff?style=for-the-badge)](https://morphe.software/add-source?github=anonymous020797/morphe-patches)
+![Patches](https://img.shields.io/badge/patches-2-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-GPLv3-green?style=for-the-badge)
 
-Premium unlock and quality-of-life patches for **GameChanger** (`com.gc.teammanager`), the youth-sports app for live streaming, scorekeeping and stats. Built for [Morphe](https://morphe.software) and released with semantic versioning.
-
+Premium unlock and quality-of-life patches for **GameChanger** (`com.gc.teammanager`) and **PepPedia** (`org.peppedia.peppedia`), built for Morphe and released with semantic versioning. 
 ## 📥 How to use these patches
 
 Click the button below, or manually add this repo url to Morphe Manager:
 
-https://github.com/james-anon/morphe-patches
+https://github.com/anonymous020797/morphe-patches
 
-<a href="https://morphe.software/add-source?github=james-anon/morphe-patches">
+<a href="https://morphe.software/add-source?github=anonymous020797/morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/anonymous020797/gamechanger-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0](https://github.com/anonymous020797/morphe-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

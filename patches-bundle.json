@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-26T16:51:12",
-  "description": "## [1.2.0](https://github.com/anonymous020797/gamechanger-patches/compare/v1.1.0...v1.2.0) (2026-12-26)\n\n### ✨ New Features\n\n* unlock PepPedia premium by fabricating an active subscription in the OpenIAP query callback ([6beaf67](https://github.com/anonymous020797/gamechanger-patches/commit/6beaf67fccddeff10190abb284eade3101ad3c70))",
-  "download_url": "https://github.com/anonymous020797/gamechanger-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
+  "description": "## [1.2.0](https://github.com/anonymous020797/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-26)\n\n### ✨ New Features\n\n* unlock PepPedia premium by fabricating an active subscription in the OpenIAP query callback ([6beaf67](https://github.com/anonymous020797/morphe-patches/commit/6beaf67fccddeff10190abb284eade3101ad3c70))",
+  "download_url": "https://github.com/anonymous020797/morphe-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
   "version": "1.2.0"
 }

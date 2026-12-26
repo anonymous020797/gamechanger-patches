@@ -1,86 +1,86 @@
-## [1.2.0](https://github.com/anonymous020797/gamechanger-patches/compare/v1.1.0...v1.2.0) (2026-12-26)
+## [1.2.0](https://github.com/anonymous020797/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-26)
 
 ### ✨ New Features
 
-* unlock PepPedia premium by fabricating an active subscription in the OpenIAP query callback ([6beaf67](https://github.com/anonymous020797/gamechanger-patches/commit/6beaf67fccddeff10190abb284eade3101ad3c70))
+* unlock PepPedia premium by fabricating an active subscription in the OpenIAP query callback ([6beaf67](https://github.com/anonymous020797/morphe-patches/commit/6beaf67fccddeff10190abb284eade3101ad3c70))
 
-## [1.1.0](https://github.com/james-anon/morphe-patches/compare/v1.0.11...v1.1.0) (2026-12-26)
+## [1.1.0](https://github.com/anonymous020797/morphe-patches/compare/v1.0.11...v1.1.0) (2026-12-26)
 
 ### ✨ New Features
 
-* god mode rename, dead getLocked removal, direct member-flag reads ([3f2fd51](https://github.com/james-anon/morphe-patches/commit/3f2fd5161e7a30b206abfa375ba5956dac422f48))
+* god mode rename, dead getLocked removal, direct member-flag reads ([3f2fd51](https://github.com/anonymous020797/morphe-patches/commit/3f2fd5161e7a30b206abfa375ba5956dac422f48))
 
-## [1.0.11](https://github.com/james-anon/morphe-patches/compare/v1.0.10...v1.0.11) (2026-12-26)
-
-### 🐛 Bug Fixes
-
-* force video playback audience authorization gates ([855a688](https://github.com/james-anon/morphe-patches/commit/855a688ea39f7cc12aba33da74e549530bda121d))
-
-## [1.0.10](https://github.com/james-anon/morphe-patches/compare/v1.0.9...v1.0.10) (2026-12-26)
+## [1.0.11](https://github.com/anonymous020797/morphe-patches/compare/v1.0.10...v1.0.11) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
-* force access-wall entitlement checks and disable per-feature wall decisions ([90eb1c6](https://github.com/james-anon/morphe-patches/commit/90eb1c69728cb5d21e8915075e71f0a489bab18e))
+* force video playback audience authorization gates ([855a688](https://github.com/anonymous020797/morphe-patches/commit/855a688ea39f7cc12aba33da74e549530bda121d))
 
-## [1.0.9](https://github.com/james-anon/morphe-patches/compare/v1.0.8...v1.0.9) (2026-12-26)
-
-### 🐛 Bug Fixes
-
-* unlock group-based staff role, player reel access and family-access DTO flags ([3cafb36](https://github.com/james-anon/morphe-patches/commit/3cafb36548541e41ea54b6b244df352d3f88f3df))
-
-## [1.0.8](https://github.com/james-anon/morphe-patches/compare/v1.0.7...v1.0.8) (2026-12-26)
+## [1.0.10](https://github.com/anonymous020797/morphe-patches/compare/v1.0.9...v1.0.10) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
-* unlock team stat tiers, spray charts, scorekeeping and staff role gates ([d978efc](https://github.com/james-anon/morphe-patches/commit/d978efce9e42dc9f152fee6c98d93ca13b446bf5))
+* force access-wall entitlement checks and disable per-feature wall decisions ([90eb1c6](https://github.com/anonymous020797/morphe-patches/commit/90eb1c69728cb5d21e8915075e71f0a489bab18e))
 
-## [1.0.7](https://github.com/james-anon/morphe-patches/compare/v1.0.6...v1.0.7) (2026-12-26)
-
-### 🐛 Bug Fixes
-
-* force reel/highlight DTO AccessState to UNLOCKED ([5a9b7c7](https://github.com/james-anon/morphe-patches/commit/5a9b7c7604173aff58293dc88158d99e6afac0a8))
-
-## [1.0.6](https://github.com/james-anon/morphe-patches/compare/v1.0.5...v1.0.6) (2026-12-26)
+## [1.0.9](https://github.com/anonymous020797/morphe-patches/compare/v1.0.8...v1.0.9) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
-* patch AccessState.getRequiresFamilyAccess to bypass AccessWall redirect ([36919c3](https://github.com/james-anon/morphe-patches/commit/36919c38c2a6e277776b967cc6eb21592e0d9281))
+* unlock group-based staff role, player reel access and family-access DTO flags ([3cafb36](https://github.com/anonymous020797/morphe-patches/commit/3cafb36548541e41ea54b6b244df352d3f88f3df))
 
-## [1.0.5](https://github.com/james-anon/morphe-patches/compare/v1.0.4...v1.0.5) (2026-12-26)
-
-### 🐛 Bug Fixes
-
-* force isPaidAccessLevel and network user model to Premium ([f931011](https://github.com/james-anon/morphe-patches/commit/f931011ef6d6ec7a14c5a3d64528b61ef99f7576))
-
-## [1.0.4](https://github.com/james-anon/morphe-patches/compare/v1.0.3...v1.0.4) (2026-12-26)
+## [1.0.8](https://github.com/anonymous020797/morphe-patches/compare/v1.0.7...v1.0.8) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
-* unlock insight locks, video locks and blur flags ([55edb4c](https://github.com/james-anon/morphe-patches/commit/55edb4c296148f00a2549b388213de903faec00d))
+* unlock team stat tiers, spray charts, scorekeeping and staff role gates ([d978efc](https://github.com/anonymous020797/morphe-patches/commit/d978efce9e42dc9f152fee6c98d93ca13b446bf5))
 
-## [1.0.3](https://github.com/james-anon/morphe-patches/compare/v1.0.2...v1.0.3) (2026-12-26)
-
-### 🐛 Bug Fixes
-
-* **gamechanger:** unlock the insights paywall and story/reels locks ([598cde6](https://github.com/james-anon/morphe-patches/commit/598cde639f40c72155aa80c0148dde3f1765ffac))
-
-## [1.0.2](https://github.com/james-anon/morphe-patches/compare/v1.0.1...v1.0.2) (2026-12-26)
+## [1.0.7](https://github.com/anonymous020797/morphe-patches/compare/v1.0.6...v1.0.7) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
-* **gamechanger:** unlock premium at the user model, not just the entitlement gate ([a2bb7de](https://github.com/james-anon/morphe-patches/commit/a2bb7de698b15b13f0bc04bb0a8151aa179abbad))
+* force reel/highlight DTO AccessState to UNLOCKED ([5a9b7c7](https://github.com/anonymous020797/morphe-patches/commit/5a9b7c7604173aff58293dc88158d99e6afac0a8))
 
-## [1.0.1](https://github.com/james-anon/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-26)
+## [1.0.6](https://github.com/anonymous020797/morphe-patches/compare/v1.0.5...v1.0.6) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
-* **gamechanger:** correct premium fingerprint access flags ([75ec3ad](https://github.com/james-anon/morphe-patches/commit/75ec3ad794e94a64afdd256410a55e37b0ba1e97))
+* patch AccessState.getRequiresFamilyAccess to bypass AccessWall redirect ([36919c3](https://github.com/anonymous020797/morphe-patches/commit/36919c38c2a6e277776b967cc6eb21592e0d9281))
+
+## [1.0.5](https://github.com/anonymous020797/morphe-patches/compare/v1.0.4...v1.0.5) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* force isPaidAccessLevel and network user model to Premium ([f931011](https://github.com/anonymous020797/morphe-patches/commit/f931011ef6d6ec7a14c5a3d64528b61ef99f7576))
+
+## [1.0.4](https://github.com/anonymous020797/morphe-patches/compare/v1.0.3...v1.0.4) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* unlock insight locks, video locks and blur flags ([55edb4c](https://github.com/anonymous020797/morphe-patches/commit/55edb4c296148f00a2549b388213de903faec00d))
+
+## [1.0.3](https://github.com/anonymous020797/morphe-patches/compare/v1.0.2...v1.0.3) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **gamechanger:** unlock the insights paywall and story/reels locks ([598cde6](https://github.com/anonymous020797/morphe-patches/commit/598cde639f40c72155aa80c0148dde3f1765ffac))
+
+## [1.0.2](https://github.com/anonymous020797/morphe-patches/compare/v1.0.1...v1.0.2) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **gamechanger:** unlock premium at the user model, not just the entitlement gate ([a2bb7de](https://github.com/anonymous020797/morphe-patches/commit/a2bb7de698b15b13f0bc04bb0a8151aa179abbad))
+
+## [1.0.1](https://github.com/anonymous020797/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **gamechanger:** correct premium fingerprint access flags ([75ec3ad](https://github.com/anonymous020797/morphe-patches/commit/75ec3ad794e94a64afdd256410a55e37b0ba1e97))
 
 ## 1.0.0 (2026-12-26)
 
 ### ✨ New Features
 
-* **gamechanger:** add unlock premium patch ([86101f8](https://github.com/james-anon/morphe-patches/commit/86101f891ff11502503a2916374b656a1b4e2c7a))
+* **gamechanger:** add unlock premium patch ([86101f8](https://github.com/anonymous020797/morphe-patches/commit/86101f891ff11502503a2916374b656a1b4e2c7a))
 
 # Changelog
 
