@@ -341,3 +341,115 @@ internal object FeaturedSeasonStatsV2BlurredFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
 )
+
+// --- Team-level entitlements (gate stats, spray charts, scorekeeping, streaming) ---
+// The server sends four per-team access levels on NetworkAdminTeam; AdminTeamMapperKt copies
+// them onto the domain AdminTeam. Every access-wall builder and stats gate reads these getters
+// and compares against restricted constants (FANS, CONFIRMED_INDIVIDUAL, STAFF_ONLY), so
+// forcing both layers to the most permissive constant unlocks the whole family. All eight
+// bodies are `iget-object v0, <field>; return-object v0` (`public final`).
+
+/** Network team model's paid tier (PLUS/PREMIUM). Feeds PaidAccessLevel.toUserAccessLevel(). */
+internal object NetworkAdminTeamGetPaidAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+    name = "getPaidAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Network team model's stat visibility (FANS/CONFIRMED_INDIVIDUAL/CONFIRMED_FULL). */
+internal object NetworkAdminTeamGetStatAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+    name = "getStatAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/StatAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Network team model's scorekeeping permission (CONFIRMED_MEMBERS/STAFF_ONLY). */
+internal object NetworkAdminTeamGetScorekeepingAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+    name = "getScorekeepingAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Network team model's streaming permission (CONFIRMED_MEMBERS/STAFF_ONLY). */
+internal object NetworkAdminTeamGetStreamingAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+    name = "getStreamingAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Domain team model's paid tier; also covers cached/offline AdminTeam instances. */
+internal object AdminTeamGetPaidAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/AdminTeam;",
+    name = "getPaidAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Domain team model's stat visibility; gates player/team stats + spray chart walls. */
+internal object AdminTeamGetStatAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/AdminTeam;",
+    name = "getStatAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/StatAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Domain team model's scorekeeping permission. */
+internal object AdminTeamGetScorekeepingAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/AdminTeam;",
+    name = "getScorekeepingAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** Domain team model's streaming permission. */
+internal object AdminTeamGetStreamingAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/AdminTeam;",
+    name = "getStreamingAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+    parameters = emptyList(),
+)
+
+// --- Staff / coach role gates ---
+
+/**
+ * Team-role gate: body is `this == MANAGER`. Every staff-only surface (scorekeeping tools,
+ * coach view, staff pickers) funnels through it. Force true so the account is treated as
+ * staff on every team. `public final`.
+ */
+internal object TeamAssociationIsStaffFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/TeamAssociation;",
+    name = "isStaff",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Fan-role gate: body is `this == FAN`. Restricted fan UI branches read it; force false. */
+internal object TeamAssociationIsFanFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/TeamAssociation;",
+    name = "isFan",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
+/** Coregistry (official scoring) staff-access flag on the user model. `public final`. */
+internal object CoregistryUserGetHasStaffAccessFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/data/models/CoregistryUser;",
+    name = "getHasStaffAccess",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)

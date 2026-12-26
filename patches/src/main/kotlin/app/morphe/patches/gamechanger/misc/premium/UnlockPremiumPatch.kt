@@ -115,5 +115,60 @@ val unlockPremiumPatch = patch(
         ClipWithPlaybackDataLockedFingerprint.method.returnEarly(false)
         FullEventVideoLockedFingerprint.method.returnEarly(false)
         LiveVideoLockedFingerprint.method.returnEarly(false)
+
+        // --- Team-level entitlements (stats, spray charts, scorekeeping, streaming) ---
+        // All eight getters are `iget-object v0, <field>; return-object v0`; swap the load
+        // for the most permissive enum constant so every wall builder and gate comparison
+        // (FANS / CONFIRMED_INDIVIDUAL / STAFF_ONLY checks) sees the top tier. Forcing both
+        // the network DTO and the domain model also covers cached/offline AdminTeam copies.
+        NetworkAdminTeamGetPaidAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/PaidAccessLevel;->PREMIUM:" +
+                "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+        )
+        NetworkAdminTeamGetStatAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/StatAccessLevel;->CONFIRMED_FULL:" +
+                "Lcom/gc/androdyssey/models/StatAccessLevel;",
+        )
+        NetworkAdminTeamGetScorekeepingAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;" +
+                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+        )
+        NetworkAdminTeamGetStreamingAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/StreamingAccessLevel;" +
+                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+        )
+        AdminTeamGetPaidAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/PaidAccessLevel;->PREMIUM:" +
+                "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+        )
+        AdminTeamGetStatAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/StatAccessLevel;->CONFIRMED_FULL:" +
+                "Lcom/gc/androdyssey/models/StatAccessLevel;",
+        )
+        AdminTeamGetScorekeepingAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;" +
+                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+        )
+        AdminTeamGetStreamingAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/StreamingAccessLevel;" +
+                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+        )
+
+        // --- Staff / coach role gates ---
+        // isStaff() is `this == MANAGER`: force true so scorekeeping tools, coach view and
+        // staff pickers treat the account as staff on every team. isFan() is `this == FAN`:
+        // force false so restricted fan-only UI branches never trigger. Coregistry (official
+        // scoring) staff access forced true as well.
+        TeamAssociationIsStaffFingerprint.method.returnEarly(true)
+        TeamAssociationIsFanFingerprint.method.returnEarly(false)
+        CoregistryUserGetHasStaffAccessFingerprint.method.returnEarly(true)
     }
 }
