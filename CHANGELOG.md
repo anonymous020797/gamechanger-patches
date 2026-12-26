@@ -1,3 +1,9 @@
+## [1.0.5](https://github.com/james-anon/gamechanger-patches/compare/v1.0.4...v1.0.5) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* force isPaidAccessLevel and network user model to Premium ([f931011](https://github.com/james-anon/gamechanger-patches/commit/f931011ef6d6ec7a14c5a3d64528b61ef99f7576))
+
 ## [1.0.4](https://github.com/james-anon/gamechanger-patches/compare/v1.0.3...v1.0.4) (2026-12-26)
 
 ### 🐛 Bug Fixes

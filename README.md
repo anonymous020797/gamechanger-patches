@@ -19,7 +19,7 @@ https://github.com/james-anon/gamechanger-patches
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.4](https://github.com/james-anon/gamechanger-patches/releases/tag/v1.0.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.5](https://github.com/james-anon/gamechanger-patches/releases/tag/v1.0.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
