@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T02:57:58",
-  "description": "## [1.0.1](https://github.com/james-anon/gamechanger-patches/compare/v1.0.0...v1.0.1) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* **gamechanger:** correct premium fingerprint access flags ([75ec3ad](https://github.com/james-anon/gamechanger-patches/commit/75ec3ad794e94a64afdd256410a55e37b0ba1e97))",
-  "download_url": "https://github.com/james-anon/gamechanger-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
+  "created_at": "2026-12-26T03:16:49",
+  "description": "## [1.0.2](https://github.com/james-anon/gamechanger-patches/compare/v1.0.1...v1.0.2) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* **gamechanger:** unlock premium at the user model, not just the entitlement gate ([a2bb7de](https://github.com/james-anon/gamechanger-patches/commit/a2bb7de698b15b13f0bc04bb0a8151aa179abbad))",
+  "download_url": "https://github.com/james-anon/gamechanger-patches/releases/download/v1.0.2/patches-1.0.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
