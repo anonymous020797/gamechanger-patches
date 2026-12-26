@@ -1,3 +1,9 @@
+## [1.0.11](https://github.com/james-anon/gamechanger-patches/compare/v1.0.10...v1.0.11) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* force video playback audience authorization gates ([855a688](https://github.com/james-anon/gamechanger-patches/commit/855a688ea39f7cc12aba33da74e549530bda121d))
+
 ## [1.0.10](https://github.com/james-anon/gamechanger-patches/compare/v1.0.9...v1.0.10) (2026-12-26)
 
 ### 🐛 Bug Fixes
