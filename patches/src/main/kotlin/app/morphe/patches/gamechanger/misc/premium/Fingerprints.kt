@@ -8,9 +8,14 @@
 package app.morphe.patches.gamechanger.misc.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.fieldAccess
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 /**
  * Central entitlement gate. Returns true only when the user's [UserAccessLevel]
@@ -504,63 +509,6 @@ internal object SeasonSummaryRequiresFamilyAccessFingerprint : Fingerprint(
 // --- Access-wall decision kill switch (v1.0.10) ---
 
 /**
- * Wall utility entitlement: `accessLevel == PREMIUM || teamMemberFlag`. Force true so every
- * screen treats the account as entitled. `public static final`.
- */
-internal object WallUtilHasAccessFingerprint : Fingerprint(
-    definingClass = "Ltc/H;",
-    name = "a",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf("Lcom/gc/androdyssey/ui/accesswall/AccessWallState;"),
-)
-
-/**
- * Wall utility entitlement: `userLevel >= feature.requiredLevel || teamMemberFlag`.
- * Force true. `public static final`.
- */
-internal object WallUtilIsEntitledFingerprint : Fingerprint(
-    definingClass = "Ltc/H;",
-    name = "b",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf(
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallFeature;",
-    ),
-)
-
-/**
- * Wall utility entitlement: `userLevel >= requiredAccessLevel || teamMemberFlag`.
- * Force true. `public static final`.
- */
-internal object WallUtilIsEntitledToLevelFingerprint : Fingerprint(
-    definingClass = "Ltc/H;",
-    name = "c",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf(
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
-        "Lcom/gc/androdyssey/models/UserAccessLevel;",
-    ),
-)
-
-/**
- * Wall utility composite entitlement: PlayerStats/SprayCharts/TeamStats delegate straight
- * to b(); other features check membership + level. Force true. `public static final`.
- */
-internal object WallUtilShouldAllowFingerprint : Fingerprint(
-    definingClass = "Ltc/H;",
-    name = "d",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "Z",
-    parameters = listOf(
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallFeature;",
-    ),
-)
-
-/**
  * Per-feature wall decision (audience-type + stat-level gates over all 13 AccessWallFeature
  * variants). Consumed by team-home stats tabs, player profiles, reel resolver and wall
  * navigation. Force false so no wall ever renders. `public final`.
@@ -582,15 +530,12 @@ internal object AccessWallStateRequiresWallFingerprint : Fingerprint(
  * clip routes straight to playback. `public static final`.
  */
 internal object ClipAudienceAuthorizedFingerprint : Fingerprint(
-    definingClass = "Lag/P1;",
-    name = "c",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf(
-        "Lcom/gc/androdyssey/models/AudienceType;",
-        "Z",
-        "Z",
-    ),
+    parameters = listOf(AUDIENCE_TYPE, "Z", "Z"),
+    custom = { method, _ ->
+        method.hasField(AUDIENCE_TYPE, "PLAYERS_FAMILY_FANS", AUDIENCE_TYPE, Opcode.SGET_OBJECT) &&
+            method.hasField(AUDIENCE_TYPE, "PLAYERS_FAMILY", AUDIENCE_TYPE, Opcode.SGET_OBJECT)
+    },
 )
 
 /**
@@ -600,66 +545,100 @@ internal object ClipAudienceAuthorizedFingerprint : Fingerprint(
  * by LJg/p.c. `public static`.
  */
 internal object FullEventAudienceAuthorizedFingerprint : Fingerprint(
-    definingClass = "LJg/p;",
-    name = "a",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Z",
-    parameters = listOf(
-        "Lcom/gc/androdyssey/models/AudienceType;",
-        "Z",
-        "Z",
-        "Lcom/gc/androdyssey/models/UserId;",
-        "Lcom/gc/androdyssey/models/UserId;",
-    ),
+    parameters = listOf(AUDIENCE_TYPE, "Z", "Z", USER_ID, USER_ID),
+    strings = listOf("audienceType", "currentUserId"),
+    custom = { method, _ ->
+        method.hasField(AUDIENCE_TYPE, "PLAYERS_FAMILY_FANS", AUDIENCE_TYPE, Opcode.SGET_OBJECT) &&
+            method.hasField(AUDIENCE_TYPE, "PLAYERS_FAMILY", AUDIENCE_TYPE, Opcode.SGET_OBJECT)
+    },
 )
 
-// --- Shared AccessWallState constructor field writes ---
-// The eight-argument constructor initializes every wall-state field. The seven-argument overload
-// delegates to it, so these field-matched fingerprints cover all construction paths without
-// depending on instruction indices or register numbers.
-private fun accessWallStateConstructor(
-    fieldName: String,
-    fieldType: String,
+private const val ACCESS_WALL_STATE = "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;"
+private const val USER_ACCESS_LEVEL = "Lcom/gc/androdyssey/models/UserAccessLevel;"
+private const val STAT_ACCESS_LEVEL = "Lcom/gc/androdyssey/models/StatAccessLevel;"
+private const val AUDIENCE_TYPE = "Lcom/gc/androdyssey/models/AudienceType;"
+private const val USER_ID = "Lcom/gc/androdyssey/models/UserId;"
+
+private fun Method.hasField(
+    owner: String,
+    name: String,
+    type: String,
     opcode: Opcode,
-) = Fingerprint(
-    definingClass = "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+): Boolean {
+    val implementation = implementation ?: return false
+    for (instruction in implementation.instructions) {
+        if (instruction.opcode != opcode) continue
+        val field = (instruction as? ReferenceInstruction)?.reference as? FieldReference ?: continue
+        if (field.definingClass == owner && field.name == name && field.type == type) return true
+    }
+    return false
+}
+
+/**
+ * Matches the first boolean wall-state write after the user-level write. This identifies the
+ * team-member flag without depending on its obfuscated field name.
+ */
+private object AccessWallMemberFlagWriteFilter : InstructionFilter {
+    override fun matches(enclosingMethod: Method, instruction: Instruction): Boolean {
+        if (instruction.opcode != Opcode.IPUT_BOOLEAN) return false
+        val field = (instruction as? ReferenceInstruction)?.reference as? FieldReference ?: return false
+        if (field.definingClass != ACCESS_WALL_STATE || field.type != "Z") return false
+
+        val implementation = enclosingMethod.implementation ?: return false
+        val instructions = implementation.instructions.toList()
+        val currentIndex = instructions.indexOfFirst { it === instruction }.let { index ->
+            if (index >= 0) index else instructions.indexOf(instruction)
+        }
+        if (currentIndex < 0) return false
+
+        var seenUserLevelWrite = false
+        var seenBooleanWrite = false
+        for (i in 0 until currentIndex) {
+            val candidate = instructions[i]
+            val candidateField =
+                (candidate as? ReferenceInstruction)?.reference as? FieldReference ?: continue
+            if (candidateField.definingClass != ACCESS_WALL_STATE) continue
+            if (candidate.opcode == Opcode.IPUT_OBJECT && candidateField.type == USER_ACCESS_LEVEL) {
+                seenUserLevelWrite = true
+            }
+            if (candidate.opcode == Opcode.IPUT_BOOLEAN &&
+                candidateField.type == "Z" && seenUserLevelWrite
+            ) {
+                seenBooleanWrite = true
+            }
+        }
+        return seenUserLevelWrite && !seenBooleanWrite
+    }
+}
+
+// --- Shared AccessWallState constructor field writes ---
+// The stable Kotlin parameter-name strings identify the eight-argument constructor even when R8
+// renames its first parameter type. The seven-argument overload delegates to it.
+private fun accessWallStateConstructor(filter: InstructionFilter) = Fingerprint(
+    definingClass = ACCESS_WALL_STATE,
     name = "<init>",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
-    parameters = listOf(
-        "LDf/k2;",
-        "Lcom/gc/androdyssey/models/UserAccessLevel;",
-        "Z",
-        "Z",
-        "Lcom/gc/androdyssey/models/StatAccessLevel;",
-        "Z",
-        "Z",
-        "Z",
-    ),
-    filters = listOf(
-        fieldAccess(
-            definingClass = "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
-            name = fieldName,
-            type = fieldType,
-            opcodes = listOf(opcode),
-        ),
-    ),
+    strings = listOf("teamMembershipStatus", "accessLevel", "teamStatAccessLevel"),
+    filters = listOf(filter),
 )
 
 internal val AccessWallStateConstructorUserLevelFingerprint = accessWallStateConstructor(
-    fieldName = "b",
-    fieldType = "Lcom/gc/androdyssey/models/UserAccessLevel;",
-    opcode = Opcode.IPUT_OBJECT,
+    fieldAccess(
+        definingClass = ACCESS_WALL_STATE,
+        type = USER_ACCESS_LEVEL,
+        opcodes = listOf(Opcode.IPUT_OBJECT),
+    ),
 )
 
-internal val AccessWallStateConstructorMemberFlagFingerprint = accessWallStateConstructor(
-    fieldName = "c",
-    fieldType = "Z",
-    opcode = Opcode.IPUT_BOOLEAN,
-)
+internal val AccessWallStateConstructorMemberFlagFingerprint =
+    accessWallStateConstructor(AccessWallMemberFlagWriteFilter)
 
 internal val AccessWallStateConstructorStatLevelFingerprint = accessWallStateConstructor(
-    fieldName = "e",
-    fieldType = "Lcom/gc/androdyssey/models/StatAccessLevel;",
-    opcode = Opcode.IPUT_OBJECT,
+    fieldAccess(
+        definingClass = ACCESS_WALL_STATE,
+        type = STAT_ACCESS_LEVEL,
+        opcodes = listOf(Opcode.IPUT_OBJECT),
+    ),
 )

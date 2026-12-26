@@ -65,6 +65,7 @@ public final class GodModePatchRegressionTest {
     @Test
     public void wallStateConstructorOverridesPreserveFieldWrites() throws Exception {
         File input = fixture();
+        MultiDexContainer<?> original = DexFileFactory.loadDexContainer(input, Opcodes.getDefault());
         File output = applyPatch(input, null, null);
         try {
             MultiDexContainer<?> container = DexFileFactory.loadDexContainer(output, Opcodes.getDefault());
@@ -83,6 +84,20 @@ public final class GodModePatchRegressionTest {
                 instructions, "e", STAT_ACCESS_LEVEL,
                 STAT_ACCESS_LEVEL, "CONFIRMED_FULL", Opcode.SGET_OBJECT, Opcode.IPUT_OBJECT
             );
+
+            // Semantic video-gate fingerprints must still find and override both gates.
+            assertEarlyReturn(findMethod(container, "Lag/P1;", "c", 3), 1);
+            assertEarlyReturn(findMethod(container, "LJg/p;", "a", 5), 1);
+
+            // Ltc/H is intentionally untouched. With teamMemberFlag=true, all four methods
+            // return true through their existing branches; no early-return patch is required.
+            for (String methodName : new String[]{"a", "b", "c", "d"}) {
+                int parameterCount = methodName.equals("a") ? 1 : 2;
+                assertSameInstructions(
+                    findMethod(original, "Ltc/H;", methodName, parameterCount),
+                    findMethod(container, "Ltc/H;", methodName, parameterCount)
+                );
+            }
         } finally {
             output.delete();
         }

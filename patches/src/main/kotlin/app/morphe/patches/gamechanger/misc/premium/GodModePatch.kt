@@ -15,7 +15,9 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
 val godModePatch = patch(
@@ -213,6 +215,7 @@ val godModePatch = patch(
         // it with only the load would leave the field unset.
         AccessWallStateConstructorUserLevelFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<TwoRegisterInstruction>(index)
+            val field = getInstruction<ReferenceInstruction>(index).reference as FieldReference
             val valueRegister = instruction.registerA
             val ownerRegister = instruction.registerB
             replaceInstruction(
@@ -223,23 +226,24 @@ val godModePatch = patch(
             addInstruction(
                 index + 1,
                 "iput-object v$valueRegister, v$ownerRegister, " +
-                    "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;->b:" +
-                    "Lcom/gc/androdyssey/models/UserAccessLevel;",
+                    "${field.definingClass}->${field.name}:${field.type}",
             )
         }
         AccessWallStateConstructorMemberFlagFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<TwoRegisterInstruction>(index)
+            val field = getInstruction<ReferenceInstruction>(index).reference as FieldReference
             val valueRegister = instruction.registerA
             val ownerRegister = instruction.registerB
             replaceInstruction(index, "const/4 v$valueRegister, 1")
             addInstruction(
                 index + 1,
                 "iput-boolean v$valueRegister, v$ownerRegister, " +
-                    "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;->c:Z",
+                    "${field.definingClass}->${field.name}:${field.type}",
             )
         }
         AccessWallStateConstructorStatLevelFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction<TwoRegisterInstruction>(index)
+            val field = getInstruction<ReferenceInstruction>(index).reference as FieldReference
             val valueRegister = instruction.registerA
             val ownerRegister = instruction.registerB
             replaceInstruction(
@@ -250,21 +254,15 @@ val godModePatch = patch(
             addInstruction(
                 index + 1,
                 "iput-object v$valueRegister, v$ownerRegister, " +
-                    "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;->e:" +
-                    "Lcom/gc/androdyssey/models/StatAccessLevel;",
+                    "${field.definingClass}->${field.name}:${field.type}",
             )
         }
 
         // --- Access-wall kill switch (other teams / other players) ---
-        // Ltc/H a/b/c/d are entitlement checks (true = allowed): force all true so every
-        // screen treats the account as fully entitled regardless of membership, age group
-        // or team stat level. AccessWallState.d(feature) is the per-feature "wall required"
-        // decision feeding team-home stats tabs, player profiles and the reel resolver:
-        // force false so no wall or paywall tab ever renders.
-        WallUtilHasAccessFingerprint.method.returnEarly(true)
-        WallUtilIsEntitledFingerprint.method.returnEarly(true)
-        WallUtilIsEntitledToLevelFingerprint.method.returnEarly(true)
-        WallUtilShouldAllowFingerprint.method.returnEarly(true)
+        // No Ltc/H overrides are needed: with teamMemberFlag=true, a/b/c return true directly,
+        // d returns true for stats through b(), and d returns true for other features through
+        // its teamMemberFlag branch. AccessWallState.d(feature) is still forced false so no
+        // per-feature wall or paywall tab renders.
         AccessWallStateRequiresWallFingerprint.method.returnEarly(false)
 
         // --- Video playback authorization (other teams' clips & full events) ---
