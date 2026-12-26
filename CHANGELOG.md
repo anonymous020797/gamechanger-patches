@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/anonymous020797/morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* rename patch source to anonymous020797 Patches in bundle metadata ([39cb8d1](https://github.com/anonymous020797/morphe-patches/commit/39cb8d14fcb9750b85f4dc1e662ef442c731d67a))
+
 ## [1.2.0](https://github.com/anonymous020797/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-26)
 
 ### ✨ New Features
