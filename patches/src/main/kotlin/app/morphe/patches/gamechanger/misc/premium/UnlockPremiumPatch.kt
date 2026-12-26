@@ -206,5 +206,13 @@ val unlockPremiumPatch = patch(
         WallUtilIsEntitledToLevelFingerprint.method.returnEarly(true)
         WallUtilShouldAllowFingerprint.method.returnEarly(true)
         AccessWallStateRequiresWallFingerprint.method.returnEarly(false)
+
+        // --- Video playback authorization (other teams' clips & full events) ---
+        // Clip gate: false => NotAuthorized => PlayerClip wall effect. Force true so taps
+        // route straight to the UVP deeplink instead of the (now silent) wall fragment.
+        ClipAudienceAuthorizedFingerprint.method.returnEarly(true)
+        // Full-event gate: false => Jg/q locked marker => ArchiveVideo wall effect.
+        // Jg/p.g is the only Jg/q producer, so this unlocks every archive video.
+        FullEventAudienceAuthorizedFingerprint.method.returnEarly(true)
     }
 }

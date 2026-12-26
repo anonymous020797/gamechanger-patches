@@ -608,3 +608,43 @@ internal object AccessWallStateRequiresWallFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Lcom/gc/androdyssey/ui/accesswall/AccessWallFeature;"),
 )
+
+// --- Video playback authorization gates (v1.0.11) ---
+
+/**
+ * Clip audience authorization gate. Lag/N1.h/i consult it before building a
+ * VideoClipPlayResponse: false => NotAuthorized => PlayerClip wall effect (Mg/c0) =>
+ * silent wall bail after the kill switch. Also used by Lag/P1.d. Force true so every
+ * clip routes straight to playback. `public static final`.
+ */
+internal object ClipAudienceAuthorizedFingerprint : Fingerprint(
+    definingClass = "Lag/P1;",
+    name = "c",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(
+        "Lcom/gc/androdyssey/models/AudienceType;",
+        "Z",
+        "Z",
+    ),
+)
+
+/**
+ * Full-event video authorization gate. LJg/p.g calls it after fetching playback data:
+ * false => Jg/q locked marker => ArchiveVideo wall effect (Mg/z). Jg/p.g is the only
+ * producer of Jg/q, so forcing true unlocks every full-event/archive video. Also used
+ * by LJg/p.c. `public static`.
+ */
+internal object FullEventAudienceAuthorizedFingerprint : Fingerprint(
+    definingClass = "LJg/p;",
+    name = "a",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
+    parameters = listOf(
+        "Lcom/gc/androdyssey/models/AudienceType;",
+        "Z",
+        "Z",
+        "Lcom/gc/androdyssey/models/UserId;",
+        "Lcom/gc/androdyssey/models/UserId;",
+    ),
+)
