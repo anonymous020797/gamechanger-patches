@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "God mode",
-      "description": "Ultimate entitlement: forces Premium + subscribed + staff on every team and unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. Kills every access wall, paywall, green lock and blur — including the audience authorization gates and direct member-flag reads that bypass the wall utility.",
+      "description": "Ultimate entitlement: forces Premium + subscribed and optionally staff on every team and unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. Kills every access wall, paywall, green lock and blur — including the audience authorization gates and shared wall-state member flags.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -34,7 +34,26 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "forceStaff",
+          "title": "Force staff",
+          "description": "Treat the account as a staff member for staff-only tools and video tabs.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "forceNonFan",
+          "title": "Force non-fan",
+          "description": "Disable fan-only role branches without changing the staff option.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
     }
   ]
 }

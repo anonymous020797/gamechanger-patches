@@ -8,7 +8,9 @@
 package app.morphe.patches.gamechanger.misc.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 /**
  * Central entitlement gate. Returns true only when the user's [UserAccessLevel]
@@ -611,99 +613,53 @@ internal object FullEventAudienceAuthorizedFingerprint : Fingerprint(
     ),
 )
 
-// --- Direct AccessWallState.teamMemberFlag (field c) reads — god mode (v1.0.12) ---
-// The wall kill switch forces Ltc/H.* and AccessWallState.d, but the sites below read the
-// member-flag FIELD directly with iget-boolean, bypassing every forced method. Each read
-// is swapped for `const/4 vDEST, 1` so the branch that follows always sees an entitled
-// member. Indices/registers verified against the 2026.49 APK bytecode.
-
-/** Team-home stats stream (coroutine emit). Read @374 into v1. `public final`. */
-internal object CdN1EmitMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "Lcd/n1;",
-    name = "emit",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;", "Lkotlin/coroutines/Continuation;"),
-)
-
-/** R8-shaded 5-arg utility reading the wall state. Read @22 into v3. `public`. */
-internal object MaterialInternalAOMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/material/internal/a;",
-    name = "o",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf(
-        "Ljava/lang/Object;",
-        "Ljava/lang/Object;",
-        "Ljava/lang/Object;",
-        "Ljava/lang/Object;",
-        "Ljava/lang/Object;",
-    ),
-)
-
-/** Team-home stats tab wall builder. Read @17 into v2. `public static final`. */
-internal object ZgGAMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "Lzg/g;",
-    name = "a",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "Ljava/util/ArrayList;",
-    parameters = listOf(
-        "Lzg/g;",
-        "Ljava/util/ArrayList;",
-        "Lcom/gc/androdyssey/models/AdminTeam;",
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
-    ),
-)
-
-/** Player-profile stats wall builder. Read @80 into v2. `public static final`. */
-internal object LdtA0SMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "LDt/A0;",
-    name = "s",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-    returnType = "Ljava/util/List;",
-    parameters = listOf(
-        "LDt/A0;",
-        "Lcom/gc/androdyssey/models/PlayerId;",
-        "Lcom/gc/androdyssey/models/TeamId;",
-        "Lcom/gc/androdyssey/models/Sport;",
-        "Z",
-        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
-        "Z",
-    ),
-)
-
-/** Second wall-state stream (coroutine emit). Read @1196 into v2. `public final`. */
-internal object BmUEmitMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "Lbm/u;",
-    name = "emit",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;", "Lkotlin/coroutines/Continuation;"),
-)
-
-/** Info tab composable gate. Read @239 into v11. `public`. */
-internal object InfoComposeFragmentMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "Lcom/gc/feature/infotab/impl/InfoComposeFragment;",
-    name = "Composable",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+// --- Shared AccessWallState constructor field writes ---
+// The eight-argument constructor initializes every wall-state field. The seven-argument overload
+// delegates to it, so these field-matched fingerprints cover all construction paths without
+// depending on instruction indices or register numbers.
+private fun accessWallStateConstructor(
+    fieldName: String,
+    fieldType: String,
+    opcode: Opcode,
+) = Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+    name = "<init>",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
-    parameters = listOf("Landroidx/compose/runtime/m;", "I"),
+    parameters = listOf(
+        "LDf/k2;",
+        "Lcom/gc/androdyssey/models/UserAccessLevel;",
+        "Z",
+        "Z",
+        "Lcom/gc/androdyssey/models/StatAccessLevel;",
+        "Z",
+        "Z",
+        "Z",
+    ),
+    filters = listOf(
+        fieldAccess(
+            definingClass = "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+            name = fieldName,
+            type = fieldType,
+            opcodes = listOf(opcode),
+        ),
+    ),
 )
 
-/** Reel resolver access mapper. Read @26 into v3. `public final`. */
-internal object KuUMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "Lku/U;",
-    name = "b",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Lcom/gc/androdyssey/models/AccessState;",
-    parameters = listOf("Lcom/gc/androdyssey/models/AccessState;"),
+internal val AccessWallStateConstructorUserLevelFingerprint = accessWallStateConstructor(
+    fieldName = "b",
+    fieldType = "Lcom/gc/androdyssey/models/UserAccessLevel;",
+    opcode = Opcode.IPUT_OBJECT,
 )
 
-/** Wall-state consumer (Function1). Reads @247/@264/@281 into v2. `public final`. */
-internal object TJBFInvokeMemberFlagReadFingerprint : Fingerprint(
-    definingClass = "LTJ/b;",
-    name = "invoke",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;"),
+internal val AccessWallStateConstructorMemberFlagFingerprint = accessWallStateConstructor(
+    fieldName = "c",
+    fieldType = "Z",
+    opcode = Opcode.IPUT_BOOLEAN,
+)
+
+internal val AccessWallStateConstructorStatLevelFingerprint = accessWallStateConstructor(
+    fieldName = "e",
+    fieldType = "Lcom/gc/androdyssey/models/StatAccessLevel;",
+    opcode = Opcode.IPUT_OBJECT,
 )

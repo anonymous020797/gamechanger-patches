@@ -10,6 +10,6 @@
 
 | Patch | Details |
 |---|---|
-| **God mode** | Ultimate entitlement: forces Premium + subscribed + staff on every team and unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. Kills every access wall, paywall, green lock and blur — including the audience authorization gates and direct member-flag reads that bypass the wall utility. |
+| **God mode** | Ultimate entitlement: forces Premium + subscribed and optionally staff on every team and unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. Kills every access wall, paywall, green lock and blur — including the audience authorization gates and shared wall-state member flags.<br><sub>Options: Force staff, Force non-fan</sub> |
 
 ---

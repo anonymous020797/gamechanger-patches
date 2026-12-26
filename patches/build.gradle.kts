@@ -31,6 +31,8 @@ val patchListGeneratorClasspath = configurations.create("patchListGeneratorClass
 dependencies {
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2")
 
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).
     signature(libs.android.api.signature) { artifact { type = "signature" } }
@@ -43,6 +45,14 @@ animalsniffer {
 }
 
 tasks {
+    // The patches target Java 11; keep test compilation on the same release when the
+    // build runs on a newer JDK.
+    named<JavaCompile>("compileTestJava") {
+        sourceCompatibility = "11"
+        targetCompatibility = "11"
+        options.release.set(11)
+    }
+
     val patchesFile = jar.flatMap { it.archiveFile }
 
     register<JavaExec>("generatePatchesList") {

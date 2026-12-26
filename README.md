@@ -43,7 +43,18 @@ Requires JDK 21+.
 ```sh
 ./gradlew :patches:buildAndroid      # compile the patches bundle (.mpp)
 ./gradlew generatePatchesList        # regenerate patches-list.json from the built bundle
+./gradlew :patches:test              # run regression tests (fixture tests skip without an APK)
 ```
+
+To run the GameChanger application-level tests, point `GAMECHANGER_APK` at the extracted
+`2026.49.0.0` APK:
+
+```sh
+GAMECHANGER_APK=/path/to/com.gc.teammanager.apk ./gradlew :patches:test
+```
+
+God mode exposes independent `forceStaff` and `forceNonFan` boolean options; both default to
+`true` to preserve the original behavior.
 
 ## 📄 License
 

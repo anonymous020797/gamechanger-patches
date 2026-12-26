@@ -7,20 +7,38 @@
  */
 package app.morphe.patches.gamechanger.misc.premium
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 @Suppress("unused")
 val godModePatch = patch(
     name = "God mode",
-    description = "Ultimate entitlement: forces Premium + subscribed + staff on every team and " +
+    description = "Ultimate entitlement: forces Premium + subscribed and optionally staff on every team and " +
         "unlocks all videos, clips, full events, stats, insights, scorekeeping and streaming. " +
         "Kills every access wall, paywall, green lock and blur — including the audience " +
-        "authorization gates and direct member-flag reads that bypass the wall utility.",
+        "authorization gates and shared wall-state member flags.",
 ) {
     compatibleWith(AppCompatibilities.GAMECHANGER)
+
+    val forceStaff by booleanOption(
+        key = "forceStaff",
+        default = true,
+        title = "Force staff",
+        description = "Treat the account as a staff member for staff-only tools and video tabs.",
+    )
+    val forceNonFan by booleanOption(
+        key = "forceNonFan",
+        default = true,
+        title = "Force non-fan",
+        description = "Disable fan-only role branches without changing the staff option.",
+    )
 
     execute {
         // Domain user model: force Premium + subscribed so every read site sees it after login.
@@ -155,22 +173,21 @@ val godModePatch = patch(
                 "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/StreamingAccessLevel;",
         )
 
-        // --- Staff / coach role gates ---
-        // isStaff() is `this == MANAGER`: force true so scorekeeping tools, coach view and
-        // staff pickers treat the account as staff on every team. isFan() is `this == FAN`:
-        // force false so restricted fan-only UI branches never trigger. Coregistry (official
-        // scoring) staff access forced true as well.
-        TeamAssociationIsStaffFingerprint.method.returnEarly(true)
-        TeamAssociationIsFanFingerprint.method.returnEarly(false)
-        CoregistryUserGetHasStaffAccessFingerprint.method.returnEarly(true)
+        // --- Optional staff / coach role gates ---
+        // Keep role overrides independent so fan-only UI can be preserved when staff mode is off.
+        if (forceStaff == true) {
+            TeamAssociationIsStaffFingerprint.method.returnEarly(true)
+            CoregistryUserGetHasStaffAccessFingerprint.method.returnEarly(true)
 
-        // --- Group-based staff role + video tab staff flags ---
-        // TeamMemberKt.isStaff is `groups.contains(TeamGroup$Managers)` and feeds
-        // TeamMember.isStaff(); the two video tabs also expose their own delegated staff
-        // flag. Force all three true so staff-only UI renders everywhere.
-        TeamMemberKtIsStaffFingerprint.method.returnEarly(true)
-        EventVideoTabIsStaffFingerprint.method.returnEarly(true)
-        TeamVideoTabIsStaffFingerprint.method.returnEarly(true)
+            // TeamMemberKt.isStaff feeds TeamMember.isStaff(); the video tabs expose their own
+            // delegated staff flags as well.
+            TeamMemberKtIsStaffFingerprint.method.returnEarly(true)
+            EventVideoTabIsStaffFingerprint.method.returnEarly(true)
+            TeamVideoTabIsStaffFingerprint.method.returnEarly(true)
+        }
+        if (forceNonFan == true) {
+            TeamAssociationIsFanFingerprint.method.returnEarly(false)
+        }
 
         // --- Player game reel effective access ---
         // getAccess() is `rawAccessState ?: UNLOCKED`; a locked raw state passes through.
@@ -187,6 +204,56 @@ val godModePatch = patch(
         GameRecapRequiresFamilyAccessFingerprint.method.returnEarly(false)
         GameStatsRequiresFamilyAccessFingerprint.method.returnEarly(false)
         SeasonSummaryRequiresFamilyAccessFingerprint.method.returnEarly(false)
+
+        // --- Shared AccessWallState initialization ---
+        // The eight-argument constructor is the common construction path for wall states. Replace
+        // its field assignments by field reference instead of relying on instruction indices or
+        // register numbers. The seven-argument overload delegates to this constructor. Each
+        // original field write becomes a constant load followed by a new field write; replacing
+        // it with only the load would leave the field unset.
+        AccessWallStateConstructorUserLevelFingerprint.matchAllMethodIndicesForEach { index ->
+            val instruction = getInstruction<TwoRegisterInstruction>(index)
+            val valueRegister = instruction.registerA
+            val ownerRegister = instruction.registerB
+            replaceInstruction(
+                index,
+                "sget-object v$valueRegister, Lcom/gc/androdyssey/models/UserAccessLevel;->PREMIUM:" +
+                    "Lcom/gc/androdyssey/models/UserAccessLevel;",
+            )
+            addInstruction(
+                index + 1,
+                "iput-object v$valueRegister, v$ownerRegister, " +
+                    "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;->b:" +
+                    "Lcom/gc/androdyssey/models/UserAccessLevel;",
+            )
+        }
+        AccessWallStateConstructorMemberFlagFingerprint.matchAllMethodIndicesForEach { index ->
+            val instruction = getInstruction<TwoRegisterInstruction>(index)
+            val valueRegister = instruction.registerA
+            val ownerRegister = instruction.registerB
+            replaceInstruction(index, "const/4 v$valueRegister, 1")
+            addInstruction(
+                index + 1,
+                "iput-boolean v$valueRegister, v$ownerRegister, " +
+                    "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;->c:Z",
+            )
+        }
+        AccessWallStateConstructorStatLevelFingerprint.matchAllMethodIndicesForEach { index ->
+            val instruction = getInstruction<TwoRegisterInstruction>(index)
+            val valueRegister = instruction.registerA
+            val ownerRegister = instruction.registerB
+            replaceInstruction(
+                index,
+                "sget-object v$valueRegister, Lcom/gc/androdyssey/models/StatAccessLevel;->CONFIRMED_FULL:" +
+                    "Lcom/gc/androdyssey/models/StatAccessLevel;",
+            )
+            addInstruction(
+                index + 1,
+                "iput-object v$valueRegister, v$ownerRegister, " +
+                    "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;->e:" +
+                    "Lcom/gc/androdyssey/models/StatAccessLevel;",
+            )
+        }
 
         // --- Access-wall kill switch (other teams / other players) ---
         // Ltc/H a/b/c/d are entitlement checks (true = allowed): force all true so every
@@ -207,21 +274,5 @@ val godModePatch = patch(
         // Full-event gate: false => Jg/q locked marker => ArchiveVideo wall effect.
         // Jg/p.g is the only Jg/q producer, so this unlocks every archive video.
         FullEventAudienceAuthorizedFingerprint.method.returnEarly(true)
-
-        // --- Direct AccessWallState.teamMemberFlag (field c) reads (god mode) ---
-        // These sites iget-boolean the member-flag field directly, bypassing the forced
-        // Ltc/H.* and AccessWallState.d methods. Swap each read for const/4 1 so the
-        // following branch always takes the entitled path. Indices/registers verified
-        // against the 2026.49 APK bytecode.
-        CdN1EmitMemberFlagReadFingerprint.method.replaceInstruction(374, "const/4 v1, 1")
-        MaterialInternalAOMemberFlagReadFingerprint.method.replaceInstruction(22, "const/4 v3, 1")
-        ZgGAMemberFlagReadFingerprint.method.replaceInstruction(17, "const/4 v2, 1")
-        LdtA0SMemberFlagReadFingerprint.method.replaceInstruction(80, "const/4 v2, 1")
-        BmUEmitMemberFlagReadFingerprint.method.replaceInstruction(1196, "const/4 v2, 1")
-        InfoComposeFragmentMemberFlagReadFingerprint.method.replaceInstruction(239, "const/4 v11, 1")
-        KuUMemberFlagReadFingerprint.method.replaceInstruction(26, "const/4 v3, 1")
-        TJBFInvokeMemberFlagReadFingerprint.method.replaceInstruction(247, "const/4 v2, 1")
-        TJBFInvokeMemberFlagReadFingerprint.method.replaceInstruction(264, "const/4 v2, 1")
-        TJBFInvokeMemberFlagReadFingerprint.method.replaceInstruction(281, "const/4 v2, 1")
     }
 }
