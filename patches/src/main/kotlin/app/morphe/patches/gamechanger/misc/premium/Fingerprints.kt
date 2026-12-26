@@ -49,6 +49,41 @@ internal object LoggedInUserGetHasSubscriptionFingerprint : Fingerprint(
     parameters = emptyList(),
 )
 
+/**
+ * The paid-tier check the reels/highlights and insights loaders read directly with the raw
+ * access level: returns true for PLUS or PREMIUM. isPremiumAccessLevel is forced true below,
+ * but these call sites bypass it, so force this one true too. `public static final`.
+ */
+internal object IsPaidAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/models/LoggedInUserKt;",
+    name = "isPaidAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("Lcom/gc/androdyssey/models/UserAccessLevel;"),
+)
+
+/**
+ * The network user model's access level, read directly during parsing/conversion and by call
+ * sites that bypass the domain model. Force it to PREMIUM like the domain getter.
+ * `public final`, body is `iget-object v0, accessLevel; return-object v0`.
+ */
+internal object NetworkLoggedInUserGetAccessLevelFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkLoggedInUser;",
+    name = "getAccessLevel",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/gc/androdyssey/models/UserAccessLevel;",
+    parameters = emptyList(),
+)
+
+/** The network user model's subscription flag, read directly during conversion. `public final`. */
+internal object NetworkLoggedInUserGetHasSubscriptionFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/network/models/NetworkLoggedInUser;",
+    name = "getHasSubscription",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = emptyList(),
+)
+
 /** Video tab clips list: gates the premium clip tray behind a paid subscription. `private final`. */
 internal object TeamClipsHasPremiumAccessFingerprint : Fingerprint(
     definingClass = "Lcom/gc/androdyssey/ui/video/clip/TeamClipsListComposeFragment;",

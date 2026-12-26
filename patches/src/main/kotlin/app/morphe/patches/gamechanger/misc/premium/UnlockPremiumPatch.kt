@@ -32,6 +32,19 @@ val unlockPremiumPatch = patch(
         )
         LoggedInUserGetHasSubscriptionFingerprint.method.returnEarly(true)
 
+        // The paid-tier check the reels/highlights and insights loaders read directly with the
+        // raw access level (PLUS or PREMIUM). Force it true so those features never gate.
+        IsPaidAccessLevelFingerprint.method.returnEarly(true)
+
+        // Network user model: force Premium + subscribed so parsing/conversion paths that read
+        // the network model directly also see a Premium, subscribed account.
+        NetworkLoggedInUserGetAccessLevelFingerprint.method.replaceInstruction(
+            0,
+            "sget-object v0, Lcom/gc/androdyssey/models/UserAccessLevel;->PREMIUM:" +
+                "Lcom/gc/androdyssey/models/UserAccessLevel;",
+        )
+        NetworkLoggedInUserGetHasSubscriptionFingerprint.method.returnEarly(true)
+
         // Central entitlement: every premium feature checks this.
         IsPremiumAccessLevelFingerprint.method.returnEarly(true)
 
