@@ -35,6 +35,40 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "God mode",
+      "description": "Ultimate entitlement: fabricates an active Premium subscription (com.peppedia.pro.yearly, PURCHASED, auto-renewing) inside the OpenIAP purchase query callback, so getActiveSubscriptions, getAvailablePurchases and hasActiveSubscriptions all report a paid account. Unlocks unlimited protocols and inventory, the Half-Life Tracker, AI insights, lab uploads/imports, the interaction checker, audit logs and every other premium gate, and fires the unlockAllOnSubscribe server sync with the fabricated token.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.peppedia.peppedia",
+          "name": "PepPedia",
+          "description": null,
+          "apkFileType": "APKS_REQUIRED",
+          "appIconColor": "#0B62F8",
+          "signatures": [
+            "424d734e4ef1c1dd966763caea3122028090c544c240fad0777b96bca629eee0"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.0",
+              "versionCodes": {
+                "ARM64_V8A": 12,
+                "ARMEABI_V7A": 12,
+                "X86_64": 12,
+                "X86": 12
+              },
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     }
   ]
 }
