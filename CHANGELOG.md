@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/anonymous020797/gamechanger-patches/compare/v1.1.0...v1.2.0) (2026-12-26)
+
+### ✨ New Features
+
+* unlock PepPedia premium by fabricating an active subscription in the OpenIAP query callback ([6beaf67](https://github.com/anonymous020797/gamechanger-patches/commit/6beaf67fccddeff10190abb284eade3101ad3c70))
+
 ## [1.1.0](https://github.com/james-anon/morphe-patches/compare/v1.0.11...v1.1.0) (2026-12-26)
 
 ### ✨ New Features
