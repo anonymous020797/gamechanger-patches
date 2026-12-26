@@ -194,5 +194,17 @@ val unlockPremiumPatch = patch(
         GameRecapRequiresFamilyAccessFingerprint.method.returnEarly(false)
         GameStatsRequiresFamilyAccessFingerprint.method.returnEarly(false)
         SeasonSummaryRequiresFamilyAccessFingerprint.method.returnEarly(false)
+
+        // --- Access-wall kill switch (other teams / other players) ---
+        // Ltc/H a/b/c/d are entitlement checks (true = allowed): force all true so every
+        // screen treats the account as fully entitled regardless of membership, age group
+        // or team stat level. AccessWallState.d(feature) is the per-feature "wall required"
+        // decision feeding team-home stats tabs, player profiles and the reel resolver:
+        // force false so no wall or paywall tab ever renders.
+        WallUtilHasAccessFingerprint.method.returnEarly(true)
+        WallUtilIsEntitledFingerprint.method.returnEarly(true)
+        WallUtilIsEntitledToLevelFingerprint.method.returnEarly(true)
+        WallUtilShouldAllowFingerprint.method.returnEarly(true)
+        AccessWallStateRequiresWallFingerprint.method.returnEarly(false)
     }
 }

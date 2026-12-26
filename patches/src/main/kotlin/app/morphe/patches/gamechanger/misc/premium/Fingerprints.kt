@@ -536,3 +536,75 @@ internal object SeasonSummaryRequiresFamilyAccessFingerprint : Fingerprint(
     returnType = "Z",
     parameters = emptyList(),
 )
+
+// --- Access-wall decision kill switch (v1.0.10) ---
+
+/**
+ * Wall utility entitlement: `accessLevel == PREMIUM || teamMemberFlag`. Force true so every
+ * screen treats the account as entitled. `public static final`.
+ */
+internal object WallUtilHasAccessFingerprint : Fingerprint(
+    definingClass = "Ltc/H;",
+    name = "a",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("Lcom/gc/androdyssey/ui/accesswall/AccessWallState;"),
+)
+
+/**
+ * Wall utility entitlement: `userLevel >= feature.requiredLevel || teamMemberFlag`.
+ * Force true. `public static final`.
+ */
+internal object WallUtilIsEntitledFingerprint : Fingerprint(
+    definingClass = "Ltc/H;",
+    name = "b",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallFeature;",
+    ),
+)
+
+/**
+ * Wall utility entitlement: `userLevel >= requiredAccessLevel || teamMemberFlag`.
+ * Force true. `public static final`.
+ */
+internal object WallUtilIsEntitledToLevelFingerprint : Fingerprint(
+    definingClass = "Ltc/H;",
+    name = "c",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+        "Lcom/gc/androdyssey/models/UserAccessLevel;",
+    ),
+)
+
+/**
+ * Wall utility composite entitlement: PlayerStats/SprayCharts/TeamStats delegate straight
+ * to b(); other features check membership + level. Force true. `public static final`.
+ */
+internal object WallUtilShouldAllowFingerprint : Fingerprint(
+    definingClass = "Ltc/H;",
+    name = "d",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+        "Lcom/gc/androdyssey/ui/accesswall/AccessWallFeature;",
+    ),
+)
+
+/**
+ * Per-feature wall decision (audience-type + stat-level gates over all 13 AccessWallFeature
+ * variants). Consumed by team-home stats tabs, player profiles, reel resolver and wall
+ * navigation. Force false so no wall ever renders. `public final`.
+ */
+internal object AccessWallStateRequiresWallFingerprint : Fingerprint(
+    definingClass = "Lcom/gc/androdyssey/ui/accesswall/AccessWallState;",
+    name = "d",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("Lcom/gc/androdyssey/ui/accesswall/AccessWallFeature;"),
+)
