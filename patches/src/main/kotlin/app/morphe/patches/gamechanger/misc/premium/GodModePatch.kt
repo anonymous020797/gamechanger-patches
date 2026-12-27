@@ -7,6 +7,8 @@
  */
 package app.morphe.patches.gamechanger.misc.premium
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -15,9 +17,59 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.compat.AppCompatibilities
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+
+/**
+ * Replaces the field load in a getter with a constant without assuming an instruction index or
+ * register number. The fingerprint still identifies the method; this helper finds the field load
+ * by its owner and type, which also tolerates renamed Kotlin properties and inserted bytecode.
+ */
+internal fun replaceFieldLoadWithConstant(
+    fingerprint: Fingerprint,
+    owner: String,
+    fieldType: String,
+    constantOwner: String,
+    constantName: String,
+    constantType: String,
+) {
+    val filteredFingerprint = Fingerprint(
+        fingerprint,
+        filters = listOf(
+            fieldAccess(
+                definingClass = owner,
+                type = fieldType,
+                opcodes = listOf(Opcode.IGET_OBJECT, Opcode.SGET_OBJECT),
+            ),
+        ),
+    )
+    var replaced = false
+    filteredFingerprint.matchAllMethodIndicesForEach { index ->
+        val instruction = getInstruction<Instruction>(index)
+        if (instruction.opcode != Opcode.IGET_OBJECT && instruction.opcode != Opcode.SGET_OBJECT) {
+            return@matchAllMethodIndicesForEach
+        }
+        val field = (instruction as? ReferenceInstruction)?.reference as? FieldReference
+        if (field == null || field.definingClass != owner || field.type != fieldType) {
+            return@matchAllMethodIndicesForEach
+        }
+        val register = when (instruction) {
+            is TwoRegisterInstruction -> instruction.registerA
+            is OneRegisterInstruction -> instruction.registerA
+            else -> error("Unsupported field-load instruction in $owner")
+        }
+        replaceInstruction(
+            index,
+            "sget-object v$register, $constantOwner->$constantName:$constantType",
+        )
+        replaced = true
+    }
+    check(replaced) { "No field load matched $owner with type $fieldType" }
+}
 
 @Suppress("unused")
 val godModePatch = patch(
@@ -44,12 +96,15 @@ val godModePatch = patch(
 
     execute {
         // Domain user model: force Premium + subscribed so every read site sees it after login.
-        // getAccessLevel's body is `iget-object v0, accessLevel; return-object v0`; swap the
-        // load for the PREMIUM enum constant so the existing return-object yields PREMIUM.
-        LoggedInUserGetAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/UserAccessLevel;->PREMIUM:" +
-                "Lcom/gc/androdyssey/models/UserAccessLevel;",
+        // Replace the accessLevel field load with the PREMIUM enum constant. The helper finds
+        // the load by owner/type and preserves its register, so the existing return-object works.
+        replaceFieldLoadWithConstant(
+            LoggedInUserGetAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/models/LoggedInUser;",
+            "Lcom/gc/androdyssey/models/UserAccessLevel;",
+            "Lcom/gc/androdyssey/models/UserAccessLevel;",
+            "PREMIUM",
+            "Lcom/gc/androdyssey/models/UserAccessLevel;",
         )
         LoggedInUserGetHasSubscriptionFingerprint.method.returnEarly(true)
 
@@ -59,10 +114,13 @@ val godModePatch = patch(
 
         // Network user model: force Premium + subscribed so parsing/conversion paths that read
         // the network model directly also see a Premium, subscribed account.
-        NetworkLoggedInUserGetAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/UserAccessLevel;->PREMIUM:" +
-                "Lcom/gc/androdyssey/models/UserAccessLevel;",
+        replaceFieldLoadWithConstant(
+            NetworkLoggedInUserGetAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/network/models/NetworkLoggedInUser;",
+            "Lcom/gc/androdyssey/models/UserAccessLevel;",
+            "Lcom/gc/androdyssey/models/UserAccessLevel;",
+            "PREMIUM",
+            "Lcom/gc/androdyssey/models/UserAccessLevel;",
         )
         NetworkLoggedInUserGetHasSubscriptionFingerprint.method.returnEarly(true)
 
@@ -83,11 +141,14 @@ val godModePatch = patch(
         FeaturedSeasonStatsHasPremiumFingerprint.method.returnEarly(true)
 
         // Insights paywall: the server sends showPaywall per player entry and the UI compares
-        // it against Boolean.TRUE. Force the getter to FALSE. Body is
-        // `iget-object v0, showPaywall; return-object v0`; swap the load for Boolean.FALSE.
-        PlayerInsightsEntryShowPaywallFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
+        // it against Boolean.TRUE. Replace the showPaywall field load with Boolean.FALSE.
+        replaceFieldLoadWithConstant(
+            PlayerInsightsEntryShowPaywallFingerprint,
+            "Lcom/gc/androdyssey/models/postgameInsights/PlayerInsightsEntryV2;",
+            "Ljava/lang/Boolean;",
+            "Ljava/lang/Boolean;",
+            "FALSE",
+            "Ljava/lang/Boolean;",
         )
 
         // Story/reels paywall: every AccessState except UNLOCKED locks the feature.
@@ -99,17 +160,22 @@ val godModePatch = patch(
         // Video tab reel/highlight section locks: the server sends a locked AccessState on these
         // DTOs and the section renderers compare it against UNLOCKED directly (bypassing
         // isLocked()). Force UNLOCKED so the green lock, the AccessWall redirect, and the blank
-        // player all disappear. Body is `iget-object v0, accessState; return-object v0`; swap
-        // the load for the UNLOCKED constant.
-        GameHighlightReelDtoGetAccessStateFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/AccessState;->UNLOCKED:" +
-                "Lcom/gc/androdyssey/models/AccessState;",
+        // player all disappear. Replace each accessState field load with UNLOCKED.
+        replaceFieldLoadWithConstant(
+            GameHighlightReelDtoGetAccessStateFingerprint,
+            "Lcom/gc/androdyssey/network/models/GameHighlightReelDto;",
+            "Lcom/gc/androdyssey/models/AccessState;",
+            "Lcom/gc/androdyssey/models/AccessState;",
+            "UNLOCKED",
+            "Lcom/gc/androdyssey/models/AccessState;",
         )
-        PlayerGameReelTileDtoGetAccessStateFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/AccessState;->UNLOCKED:" +
-                "Lcom/gc/androdyssey/models/AccessState;",
+        replaceFieldLoadWithConstant(
+            PlayerGameReelTileDtoGetAccessStateFingerprint,
+            "Lcom/gc/androdyssey/network/models/PlayerGameReelTileDto;",
+            "Lcom/gc/androdyssey/models/AccessState;",
+            "Lcom/gc/androdyssey/models/AccessState;",
+            "UNLOCKED",
+            "Lcom/gc/androdyssey/models/AccessState;",
         )
 
         // Insight thumbnail locks + blur: the per-insight green lock and the list truncation
@@ -118,9 +184,13 @@ val godModePatch = patch(
         // isThumbnailLocked returns java.lang.Boolean (object), so returnEarly(false) does not
         // box correctly — swap the field load for Boolean.FALSE instead (the existing
         // return-object then yields FALSE).
-        NetworkGameInsightThumbnailLockedFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
+        replaceFieldLoadWithConstant(
+            NetworkGameInsightThumbnailLockedFingerprint,
+            "Lcom/gc/androdyssey/network/models/NetworkPlayerGameInsight;",
+            "Ljava/lang/Boolean;",
+            "Ljava/lang/Boolean;",
+            "FALSE",
+            "Ljava/lang/Boolean;",
         )
         NetworkGameInsightBlurredFingerprint.method.returnEarly(false)
         GameRecapSentenceBlurredFingerprint.method.returnEarly(false)
@@ -130,49 +200,73 @@ val godModePatch = patch(
         FeaturedSeasonStatsV2BlurredFingerprint.method.returnEarly(false)
 
         // --- Team-level entitlements (stats, spray charts, scorekeeping, streaming) ---
-        // All eight getters are `iget-object v0, <field>; return-object v0`; swap the load
-        // for the most permissive enum constant so every wall builder and gate comparison
+        // Replace each getter's field load with the most permissive enum constant so every
+        // wall builder and gate comparison
         // (FANS / CONFIRMED_INDIVIDUAL / STAFF_ONLY checks) sees the top tier. Forcing both
         // the network DTO and the domain model also covers cached/offline AdminTeam copies.
-        NetworkAdminTeamGetPaidAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/PaidAccessLevel;->PREMIUM:" +
-                "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+        replaceFieldLoadWithConstant(
+            NetworkAdminTeamGetPaidAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+            "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+            "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+            "PREMIUM",
+            "Lcom/gc/androdyssey/models/PaidAccessLevel;",
         )
-        NetworkAdminTeamGetStatAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/StatAccessLevel;->CONFIRMED_FULL:" +
-                "Lcom/gc/androdyssey/models/StatAccessLevel;",
+        replaceFieldLoadWithConstant(
+            NetworkAdminTeamGetStatAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+            "Lcom/gc/androdyssey/models/StatAccessLevel;",
+            "Lcom/gc/androdyssey/models/StatAccessLevel;",
+            "CONFIRMED_FULL",
+            "Lcom/gc/androdyssey/models/StatAccessLevel;",
         )
-        NetworkAdminTeamGetScorekeepingAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;" +
-                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+        replaceFieldLoadWithConstant(
+            NetworkAdminTeamGetScorekeepingAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+            "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+            "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+            "CONFIRMED_MEMBERS",
+            "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
         )
-        NetworkAdminTeamGetStreamingAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/StreamingAccessLevel;" +
-                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+        replaceFieldLoadWithConstant(
+            NetworkAdminTeamGetStreamingAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/data/network/user/NetworkAdminTeam;",
+            "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+            "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+            "CONFIRMED_MEMBERS",
+            "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
         )
-        AdminTeamGetPaidAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/PaidAccessLevel;->PREMIUM:" +
-                "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+        replaceFieldLoadWithConstant(
+            AdminTeamGetPaidAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/models/AdminTeam;",
+            "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+            "Lcom/gc/androdyssey/models/PaidAccessLevel;",
+            "PREMIUM",
+            "Lcom/gc/androdyssey/models/PaidAccessLevel;",
         )
-        AdminTeamGetStatAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/StatAccessLevel;->CONFIRMED_FULL:" +
-                "Lcom/gc/androdyssey/models/StatAccessLevel;",
+        replaceFieldLoadWithConstant(
+            AdminTeamGetStatAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/models/AdminTeam;",
+            "Lcom/gc/androdyssey/models/StatAccessLevel;",
+            "Lcom/gc/androdyssey/models/StatAccessLevel;",
+            "CONFIRMED_FULL",
+            "Lcom/gc/androdyssey/models/StatAccessLevel;",
         )
-        AdminTeamGetScorekeepingAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;" +
-                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+        replaceFieldLoadWithConstant(
+            AdminTeamGetScorekeepingAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/models/AdminTeam;",
+            "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+            "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
+            "CONFIRMED_MEMBERS",
+            "Lcom/gc/androdyssey/models/ScorekeepingAccessLevel;",
         )
-        AdminTeamGetStreamingAccessLevelFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/StreamingAccessLevel;" +
-                "->CONFIRMED_MEMBERS:Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+        replaceFieldLoadWithConstant(
+            AdminTeamGetStreamingAccessLevelFingerprint,
+            "Lcom/gc/androdyssey/models/AdminTeam;",
+            "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+            "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
+            "CONFIRMED_MEMBERS",
+            "Lcom/gc/androdyssey/models/StreamingAccessLevel;",
         )
 
         // --- Optional staff / coach role gates ---
@@ -193,12 +287,15 @@ val godModePatch = patch(
 
         // --- Player game reel effective access ---
         // getAccess() is `rawAccessState ?: UNLOCKED`; a locked raw state passes through.
-        // Swap the field load for UNLOCKED so both the null-guard branch and the fallthrough
-        // yield UNLOCKED (iget-object and sget-object share the 21c width).
-        PlayerGameReelGetAccessFingerprint.method.replaceInstruction(
-            0,
-            "sget-object v0, Lcom/gc/androdyssey/models/AccessState;->UNLOCKED:" +
-                "Lcom/gc/androdyssey/models/AccessState;",
+        // Replace the rawAccessState field load with UNLOCKED so both the null-guard branch
+        // and the fallthrough yield UNLOCKED, preserving the original destination register.
+        replaceFieldLoadWithConstant(
+            PlayerGameReelGetAccessFingerprint,
+            "Lcom/gc/androdyssey/models/PlayerGameReel;",
+            "Lcom/gc/androdyssey/models/AccessState;",
+            "Lcom/gc/androdyssey/models/AccessState;",
+            "UNLOCKED",
+            "Lcom/gc/androdyssey/models/AccessState;",
         )
 
         // --- Family-access flags on network DTOs (read directly by mappers) ---
