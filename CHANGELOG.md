@@ -1,3 +1,9 @@
+## [1.3.2](https://github.com/anonymous020797/morphe-patches/compare/v1.3.1...v1.3.2) (2026-12-27)
+
+### 🔧 Improvements
+
+* **gamechanger:** remove getter instruction-index assumptions ([18a1bce](https://github.com/anonymous020797/morphe-patches/commit/18a1bce3fb99575ce2d3020fa3eb4c0a78c52586))
+
 ## [1.3.1](https://github.com/anonymous020797/morphe-patches/compare/v1.3.0...v1.3.1) (2026-12-26)
 
 ### 🔧 Improvements
